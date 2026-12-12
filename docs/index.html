@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Manuscript Expedition · NCAIPH Pre-conference Workshop</title>
+<style>
+:root{--ink:#f4fbfc;--muted:#a6c8cf;--line:rgba(255,255,255,.17);--card:rgba(255,255,255,.07);--amber:#ffb454;--teal:#5fd3c4}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;
+  background:radial-gradient(90% 70% at 85% 0%,#1f5f72 0%,transparent 60%),radial-gradient(80% 80% at 0% 100%,#143f50 0%,transparent 60%),linear-gradient(#082432,#06161f);background-attachment:fixed}
+main{max-width:1040px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+header{text-align:center;margin-bottom:2rem}
+.eyebrow{color:var(--amber);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:.3rem 0 .4rem;line-height:1.05;font-weight:800}
+.lede{color:var(--muted);max-width:40rem;margin:0 auto}
+.status{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.35rem .9rem;border-radius:99px;border:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.dot{width:.6rem;height:.6rem;border-radius:50%;background:#e8b04a;animation:pulse 1.2s infinite}
+.status.ok .dot{background:#4fd18b;animation:none}
+.status.ok{color:#bff0d4}
+@keyframes pulse{50%{opacity:.3}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center}
+.card h2{margin:.1rem 0 .2rem;font-size:1.45rem}
+.tag{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:99px}
+.tag.p{background:rgba(95,211,196,.15);color:var(--teal);border:1px solid rgba(95,211,196,.45)}
+.tag.h{background:rgba(255,180,84,.15);color:#ffd9a3;border:1px solid rgba(255,180,84,.5)}
+.sub{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+.qr{width:min(260px,70vw);aspect-ratio:1;background:#fff;border-radius:.8rem;overflow:hidden;box-shadow:0 .5rem 1.6rem #0008}
+.qr svg{display:block;width:100%;height:100%}
+.url{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;word-break:break-all;margin:.9rem 0 .8rem;color:var(--ink)}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+a.btn,button.btn{font:inherit;font-weight:700;font-size:.92rem;padding:.6rem 1.1rem;border-radius:.6rem;border:1px solid var(--line);background:rgba(255,255,255,.1);color:var(--ink);cursor:pointer;text-decoration:none}
+a.btn.primary{background:var(--teal);color:#06232b;border-color:transparent}
+.card.host a.btn.primary{background:var(--amber);color:#2b1700}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.locked{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;width:min(260px,70vw);aspect-ratio:1;border:1px dashed var(--line);border-radius:.8rem;color:var(--muted);font-size:.9rem;padding:1rem}
+.hidden{display:none!important}
+section.how{margin-top:2rem;background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:1.4rem 1.6rem}
+section.how h3{margin:0 0 .6rem;font-size:1.1rem}
+section.how ol{margin:0;padding-left:1.2rem;color:var(--muted)}
+section.how li{margin:.3rem 0}
+section.how b{color:var(--ink)}
+kbd{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:rgba(255,255,255,.12);border:1px solid var(--line);border-radius:.3rem;padding:.05rem .35rem;color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:2rem}
+@media print{body{background:#fff;color:#000}.card,section.how{border-color:#999}.btns,.status{display:none}.sub,.url,section.how ol{color:#000}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">NCAIPH · Pre-conference Workshop</div>
+    <h1>The Manuscript Expedition</h1>
+    <p class="lede">A live pre-test and post-test for <i>Navigating Artificial Intelligence for Medical Research</i>. Scan the code with your phone, choose a codename, and help the group climb.</p>
+    <div class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Waking up the game server…</span></div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag p">Participants</span>
+      <h2>Join the climb</h2>
+      <p class="sub">Scan with your phone camera. Use a codename, not your real name.</p>
+      <div class="qr" id="qrPlayer"></div>
+      <div class="url" id="urlPlayer"></div>
+      <div class="btns">
+        <a class="btn primary" id="openPlayer" target="_blank" rel="noopener">Open on this device</a>
+        <button class="btn" data-copy="player">Copy link</button>
+      </div>
+    </div>
+
+    <div class="card host">
+      <span class="tag h">Host only</span>
+      <h2>Projector &amp; controls</h2>
+      <p class="sub">Open on the laptop connected to the projector.</p>
+      <div class="locked" id="hostLocked">
+        <span>Hidden so it doesn't appear when this page is projected.</span>
+        <button class="btn" id="reveal">Show host QR &amp; link</button>
+      </div>
+      <div class="qr hidden" id="qrHost"></div>
+      <div class="url hidden" id="urlHost"></div>
+      <div class="btns hidden" id="hostBtns">
+        <a class="btn primary" id="openHost" target="_blank" rel="noopener">Open host screen</a>
+        <button class="btn" data-copy="host">Copy link</button>
+        <button class="btn" id="hide">Hide</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="how">
+    <h3>Host checklist</h3>
+    <ol>
+      <li><b>About 5 minutes before:</b> open this page so the free server wakes up (wait for the green "ready" badge).</li>
+      <li>Open the <b>host screen</b> on the projector laptop and press <kbd>F</kbd> for fullscreen. Participants scan the QR shown there.</li>
+      <li><b>Round 1, Base Camp (pre-test):</b> press <kbd>Space</kbd> to start, open each question, close it and move on. Answers stay hidden.</li>
+      <li>After your teaching session, press <kbd>Space</kbd> for <b>Summit Push (post-test)</b>. Participants reuse the same codename.</li>
+      <li>After each round, press <kbd>S</kbd>, then go to <b>Data</b> and download the CSV.</li>
+      <li>Keys: <kbd>Space</kbd> next · <kbd>C</kbd> close question · <kbd>+</kbd> add 15 s · <kbd>S</kbd> settings · <kbd>H</kbd> hide controls · <kbd>F</kbd> fullscreen</li>
+    </ol>
+  </section>
+
+  <footer>Game server: <span id="baseUrl"></span></footer>
+</main>
+
+<script src="qr.js"></script>
+<script>
+const BASE = 'https://manuscript-expedition.onrender.com';
+const HOST_KEY = 'ncaiph2026';
+const LINKS = { player: BASE + '/', host: BASE + '/host?key=' + encodeURIComponent(HOST_KEY) };
+
+function qrSvg(url) {
+  const q = qrcode(0, 'M'); q.addData(url); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + 3) + ',' + (r + 3) + 'h1v1h-1z';
+  return '<svg viewBox="0 0 ' + (n + 6) + ' ' + (n + 6) + '" shape-rendering="crispEdges" role="img" aria-label="QR code for ' + url + '"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#0a1b29"/></svg>';
+}
+const $ = (id) => document.getElementById(id);
+
+$('qrPlayer').innerHTML = qrSvg(LINKS.player);
+$('urlPlayer').textContent = LINKS.player;
+$('openPlayer').href = LINKS.player;
+$('baseUrl').textContent = BASE;
+
+let hostDrawn = false;
+function showHost(on) {
+  if (on && !hostDrawn) {
+    $('qrHost').innerHTML = qrSvg(LINKS.host);
+    $('urlHost').textContent = LINKS.host;
+    $('openHost').href = LINKS.host;
+    hostDrawn = true;
+  }
+  ['qrHost', 'urlHost', 'hostBtns'].forEach((id) => $(id).classList.toggle('hidden', !on));
+  $('hostLocked').classList.toggle('hidden', on);
+}
+$('reveal').onclick = () => showHost(true);
+$('hide').onclick = () => showHost(false);
+
+document.querySelectorAll('[data-copy]').forEach((b) => {
+  b.onclick = async () => {
+    const t = b.textContent;
+    try { await navigator.clipboard.writeText(LINKS[b.dataset.copy]); b.textContent = 'Copied ✓'; }
+    catch (e) { b.textContent = 'Copy failed'; }
+    setTimeout(() => (b.textContent = t), 1500);
+  };
+});
+
+// Wake the free Render server (it sleeps when idle) and show when it is ready.
+(async function wake() {
+  const started = Date.now();
+  while (Date.now() - started < 120000) {
+    try {
+      await fetch(BASE + '/healthz', { mode: 'no-cors', cache: 'no-store' });
+      $('status').classList.add('ok');
+      $('statusText').textContent = 'Game server is ready';
+      return;
+    } catch (e) {
+      await new Promise((r) => setTimeout(r, 4000));
+    }
+  }
+  $('statusText').textContent = 'Server is slow to wake. Refresh in a minute.';
+})();
+</script>
+</body>
+</html>
