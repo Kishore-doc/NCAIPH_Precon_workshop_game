@@ -1,0 +1,1 @@
+{ "name": "manuscript-expedition", "version": "1.0.0", "description": "Gamified live pre/post test for the AI for Medical Research workshop", "main": "server.js", "scripts": { "start": "node server.js" }, "engines": { "node": ">=18" }, "license": "MIT" }

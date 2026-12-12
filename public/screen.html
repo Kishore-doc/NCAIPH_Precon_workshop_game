@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Manuscript Expedition - Screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#07202c;--bg2:#0e3a4a;--ink:#f4fbfc;--muted:#a6c8cf;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.17);
+  --sun:#ffb454;--good:#35c27a;--bad:#ef6a5b;--oa:#e4572e;--ob:#2e86ab;--oc:#f2b930;--od:#3fa34d;
+  --disp:"Baloo 2","Trebuchet MS","Segoe UI",system-ui,sans-serif;--body:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:min(1.45vw,2.6vh)}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg1);color:var(--ink);font-family:var(--body)}
+body{background:radial-gradient(90% 70% at 85% 0%,#1f5f72 0%,transparent 60%),radial-gradient(80% 80% at 0% 100%,#143f50 0%,transparent 60%),linear-gradient(#082432,#06161f)}
+#app{height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:.7rem;padding:.8rem 1.3rem .9rem}
+#app.hostbar{padding-bottom:4.4rem}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1.05}
+/* top bar */
+#top{display:flex;align-items:center;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;min-width:0}
+.logo{font-size:2.2rem;line-height:1}
+.brand b{font-family:var(--disp);font-size:1.5rem;font-weight:800;letter-spacing:.01em;display:block;line-height:1}
+.brand small{color:var(--muted);font-size:.72rem;display:block;margin-top:.15rem}
+#rpill{margin-left:auto;font-family:var(--disp);font-weight:800;font-size:1rem;padding:.35rem 1rem;border-radius:99px;background:rgba(255,180,84,.16);border:1px solid rgba(255,180,84,.5);color:#ffd9a3;white-space:nowrap}
+#joinmini{display:flex;align-items:center;gap:.6rem;font-size:.7rem;color:var(--muted);text-align:right;line-height:1.25}
+#joinmini .qrs{width:3.1rem;height:3.1rem;border-radius:.4rem;overflow:hidden;background:#fff;flex:none}
+#joinmini b{display:block;color:var(--ink);font-size:.85rem}
+.qrs svg,.qrbig svg{display:block;width:100%;height:100%}
+/* body */
+#body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2rem;min-height:0}
+#main{display:flex;flex-direction:column;min-height:0;overflow:hidden;font-size:calc(1rem * var(--k,1))}
+#side{display:flex;flex-direction:column;gap:.7rem;min-height:0}
+#scene{flex:none;background:#0d2a38;border-radius:1.1rem;overflow:hidden;border:1px solid var(--line);box-shadow:0 .5rem 1.6rem #0008;background:#0a2230}
+#scene svg{display:block;width:100%;height:36vh}
+#extra{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.6rem}
+.eyebrow{letter-spacing:.18em;font-size:.62em;color:var(--sun);font-weight:700;text-transform:uppercase}
+.muted{color:var(--muted)}
+.pill{display:inline-block;font-weight:800;font-size:.62em;padding:.3em .8em;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+/* lobby */
+.hero{display:flex;flex-direction:column;min-height:0;height:100%;gap:.9em}
+.hero h1{font-size:3.1em;font-weight:800;letter-spacing:-.01em}
+.hero h2{font-size:1.15em;font-weight:500;color:var(--muted);margin-top:.15em;font-family:var(--body)}
+.joinrow{display:flex;gap:1.2em;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:1.1em;padding:.8em 1em;flex:none}
+.qrbig{width:7.4em;height:7.4em;border-radius:.6em;overflow:hidden;background:#fff;flex:none}
+.joininfo .lbl{font-size:.62em;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;font-weight:700}
+.joininfo .url{font-family:var(--disp);font-weight:800;font-size:1.45em;word-break:break-all;line-height:1.1;margin:.12em 0 .25em}
+.joininfo .how{font-size:.68em;color:var(--muted);line-height:1.35}
+#tents{flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;gap:.4em;align-content:flex-start}
+.tent{font-size:.62em;font-weight:700;padding:.35em .8em;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--c,var(--line));animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+.tent.back{background:rgba(255,180,84,.18)}
+.cnt{font-family:var(--disp);font-size:1.15em;font-weight:700;color:var(--sun);flex:none}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+/* story */
+.story{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.6em;padding:0 .5em}
+.story .camp{letter-spacing:.2em;color:var(--sun);font-weight:800;font-size:.8em}
+.story .emo{font-size:5.2em;line-height:1;animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+.story h1{font-size:3.6em;font-weight:800}
+.story p{font-size:1.4em;line-height:1.4;max-width:26em;margin:.2em 0;color:#e3f4f6}
+.story .meta{font-size:.8em;color:var(--muted)}
+/* story scene */
+.story2{height:100%;display:flex;flex-direction:column;gap:.6em;min-height:0}
+.story2 .scene2{display:block;width:100%;height:auto;aspect-ratio:800/340;border-radius:1em;border:1px solid var(--line);box-shadow:0 .4em 1.2em #0007;flex:none}
+.story2 .row{display:flex;align-items:baseline;gap:.8em;flex-wrap:wrap}
+.story2 .camp{letter-spacing:.2em;color:var(--sun);font-weight:800;font-size:.75em}
+.story2 h1{font-size:2.5em;font-weight:800}
+.story2 p{font-size:1.15em;line-height:1.35;margin:0;color:#e3f4f6}
+.narr{font-size:1em;font-weight:700;padding:.45em .8em;border-radius:.8em;background:rgba(255,180,84,.14);border:1px solid rgba(255,180,84,.45);color:#ffe2b8}
+.story2 .meta{font-size:.72em;color:var(--muted)}
+/* lock scene */
+.lockrow{display:flex;align-items:center;gap:.8em}
+.lockrow .emo2{font-size:2.6em}.lockrow h2{font-size:1.9em}.lockrow p{margin:.15em 0 0;color:var(--muted);font-size:1.05em}
+/* question */
+.qhead{display:flex;align-items:center;gap:.8em;margin-bottom:.8em;flex:none}
+.qhead .timer{margin-left:auto;font-family:var(--disp);font-weight:800;font-size:2.6em;line-height:1;min-width:1.5em;text-align:right}
+.qhead .timer.low{color:var(--bad)}
+.qtext{font-family:var(--disp);font-weight:700;font-size:1.9em;line-height:1.22;margin:0 0 .6em;flex:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7em;flex:none;grid-auto-rows:auto;align-content:start}
+.opt{display:flex;align-items:center;gap:.7em;background:var(--c);color:#fff;border-radius:.9em;padding:.7em .9em;box-shadow:0 .2em 0 rgba(0,0,0,.3);min-height:3.6em}
+.opt .sh{flex:none;width:1.9em;height:1.9em;border-radius:.5em;background:rgba(0,0,0,.24);display:grid;place-items:center;font-weight:900;font-size:1.05em}
+.opt .tx{font-size:1.12em;line-height:1.25;font-weight:600}
+.opt.a,.ropt.a{--c:var(--oa)}.opt.b,.ropt.b{--c:var(--ob)}.opt.c,.ropt.c{--c:var(--oc);color:#2a2000}.opt.d,.ropt.d{--c:var(--od)}
+.opt.c .sh,.ropt.c .sh{background:rgba(0,0,0,.14)}
+.tline{height:.45em;border-radius:99px;background:rgba(255,255,255,.12);margin-top:.8em;flex:none;overflow:hidden}
+.tline i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#ff7a59);transform-origin:left;width:100%}
+/* result */
+.recap{flex:none;margin-bottom:.7em;padding:.5em .9em;border-radius:.8em;background:linear-gradient(90deg,rgba(53,194,122,.3),rgba(255,255,255,.06));border:1px solid rgba(53,194,122,.55);font-weight:800;font-size:.95em;animation:pop .5s}
+.rhead{font-family:var(--disp);font-size:1.5em;font-weight:800;margin-bottom:.5em;flex:none}
+.rhead b{color:var(--sun)}
+.ropts{display:grid;gap:.5em;flex:none}
+.ropt{position:relative;display:flex;align-items:center;gap:.7em;border-radius:.8em;padding:.5em .8em;background:rgba(255,255,255,.07);overflow:hidden;border:2px solid transparent}
+.ropt .fill{position:absolute;left:0;top:0;bottom:0;background:var(--c);opacity:.45;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.ropt>*{position:relative}
+.ropt .sh{flex:none;width:1.6em;height:1.6em;border-radius:.45em;background:var(--c);display:grid;place-items:center;font-weight:900;font-size:.95em;color:#fff}
+.ropt .tx{flex:1;font-size:1em;line-height:1.25;font-weight:600}
+.ropt .n{font-family:var(--disp);font-weight:800;font-size:1.15em}
+.ropt.right{border-color:var(--good);background:rgba(53,194,122,.18)}
+.ropt.right .sh{background:var(--good)}
+.ropt.dim{opacity:.62}
+.expl{margin-top:.7em;border-left:.3em solid var(--sun);padding:.5em .9em;background:rgba(0,0,0,.22);border-radius:0 .8em .8em 0;font-size:.92em;line-height:1.4;flex:none}
+.expl small{display:block;color:var(--muted);margin-top:.35em}
+.lock{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.5em}
+.lock .emo{font-size:4.4em}.lock h2{font-size:2.5em}.lock p{font-size:1.3em;margin:.2em 0;color:var(--muted)}
+/* side widgets */
+.meter{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.55rem .8rem .5rem;flex:none}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.mhead b{font-family:var(--disp);font-size:1.5rem;color:var(--ink);letter-spacing:0;text-transform:none}
+.mtrack{position:relative;height:1.05rem;border-radius:99px;background:rgba(0,0,0,.35);margin:.55rem .2rem .2rem;box-shadow:inset 0 .1rem .3rem #0009}
+#mfill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#2a8c99,#ffd36b 70%,#fff);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+#mghost{position:absolute;top:-.3rem;bottom:-.3rem;width:.18rem;background:#fff;opacity:.9;display:none}
+#mghost span{position:absolute;top:-1.15rem;left:.25rem;font-size:.6rem;white-space:nowrap;font-weight:800;color:#fff}
+.mscale{display:flex;justify-content:space-between;font-size:.55rem;color:var(--muted);margin:0 .1rem}
+.ready{display:flex;align-items:center;gap:.9rem;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.6rem .9rem}
+.ring{--p:0%;width:3.6rem;height:3.6rem;border-radius:50%;background:conic-gradient(var(--sun) var(--p),rgba(255,255,255,.12) 0);display:grid;place-items:center;flex:none;transition:background .3s}
+.ring::after{content:"";width:2.6rem;height:2.6rem;border-radius:50%;background:#0b2a38}
+.ready b{font-family:var(--disp);font-size:1.9rem;line-height:1}
+.ready small{display:block;color:var(--muted);font-size:.68rem;margin-top:.15rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.55rem .8rem;min-height:0;overflow:hidden}
+.panel h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem;font-family:var(--body);font-weight:700}
+.brow{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:.5em;align-items:center;padding:.18em 0;font-size:.9em}
+.brow .rk{font-weight:800;text-align:center}
+.brow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.brow .xp{font-family:var(--disp);font-weight:800;color:var(--sun)}
+.tb{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.6em;gap:.5em;align-items:center;font-size:.8em;margin:.22em 0}
+.tb .bar{height:.85em;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.tb .bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.tb span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.tb b{text-align:right;font-family:var(--disp)}
+/* final */
+.fhead{flex:none;margin-bottom:.6em}
+.fhead h1{font-size:2.5em;font-weight:800}
+.fhead h1 b{color:var(--sun)}
+.fhead p{margin:.3em 0 0;font-size:1.05em;color:var(--muted)}
+.gainrow{display:flex;gap:.6em;flex-wrap:wrap;margin-top:.5em}
+.gain{font-family:var(--disp);font-weight:800;font-size:1.05em;padding:.25em .8em;border-radius:99px;background:rgba(53,194,122,.22);border:1px solid rgba(53,194,122,.6)}
+.gain.n{background:var(--card);border-color:var(--line);font-weight:700}
+.fgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:.9em;flex:1;min-height:0}
+.fcol{display:flex;flex-direction:column;gap:.6em;min-height:0;overflow:hidden}
+.zr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:.5em;align-items:center;font-size:.82em;margin:.2em 0}
+.zr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.zb{position:relative;height:.9em;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.zb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.zb i.pre{opacity:.35;background:#fff}
+.zb.two{height:1.15em}.zb.two i.pre{top:0;bottom:50%;border-radius:99px 99px 0 0}.zb.two i.now{top:50%;bottom:0;border-radius:0 0 99px 99px}
+.g{background:linear-gradient(90deg,#2fb06a,#7fe0a4)}.y{background:linear-gradient(90deg,#e0a82e,#ffd36b)}.r{background:linear-gradient(90deg,#c0584a,#ff8f80)}
+.zr b{text-align:right;font-family:var(--disp)}
+/* chips */
+#chips{display:grid;grid-template-columns:repeat(8,1fr);gap:.45rem}
+.zc{display:flex;align-items:center;gap:.4rem;padding:.3rem .5rem;border-radius:.7rem;background:rgba(255,255,255,.06);border:2px solid transparent;font-size:.62rem;font-weight:700;color:var(--muted);min-width:0;white-space:nowrap}
+.zc .n{width:1.35rem;height:1.35rem;flex:none;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:.7rem;color:var(--ink)}
+.zc .t{overflow:hidden;text-overflow:ellipsis}
+.zc.cur{border-color:var(--sun);color:var(--ink);background:rgba(255,180,84,.16);box-shadow:0 0 1rem rgba(255,180,84,.35)}
+.zc.done{color:var(--ink);border-color:var(--c);background:rgba(255,255,255,.1)}
+.zc.done .n{background:var(--c);color:#06161f}
+/* host controls */
+#ctl{position:fixed;left:50%;bottom:.7rem;transform:translateX(-50%);display:flex;gap:.5rem;align-items:center;background:rgba(5,15,22,.88);border:1px solid var(--line);padding:.45rem;border-radius:1rem;z-index:20;backdrop-filter:blur(6px);box-shadow:0 .4rem 1.4rem #000a}
+#ctl button,#drawer button,#drawer a.btn{font:inherit;font-size:.78rem;font-weight:800;border:0;border-radius:.7rem;padding:.55rem .9rem;background:rgba(255,255,255,.12);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+#ctl button:hover,#drawer button:hover{background:rgba(255,255,255,.22)}
+#ctl #go{background:linear-gradient(#ffc36d,#ff9d3d);color:#2a1700;font-size:.95rem;padding:.6rem 1.4rem;min-width:13rem}
+#ctl #go[disabled]{opacity:.5}
+#drawer{position:fixed;right:0;top:0;bottom:0;width:23rem;max-width:92vw;background:rgba(6,18,26,.97);border-left:1px solid var(--line);z-index:30;padding:1rem;overflow:auto;font-size:.8rem;box-shadow:-1rem 0 2rem #000a}
+#drawer h3{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);margin:1.1rem 0 .4rem;font-family:var(--body)}
+#drawer label{display:flex;align-items:center;gap:.6rem;padding:.35rem 0;cursor:pointer;line-height:1.3}
+#drawer input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--sun);flex:none}
+#drawer input[type=text]{width:100%;font:inherit;padding:.5rem .6rem;border-radius:.6rem;border:1px solid var(--line);background:#0003;color:var(--ink)}
+#drawer .row{display:flex;gap:.4rem;flex-wrap:wrap;margin:.3rem 0}
+#drawer .danger{background:rgba(239,106,91,.25)}
+#drawer small{color:var(--muted);display:block;line-height:1.35;margin:.2rem 0}
+#toast{position:fixed;left:50%;top:1rem;transform:translateX(-50%);background:#2a1000;color:#ffd9a3;padding:.6rem 1.2rem;border-radius:.8rem;z-index:50;display:none;font-weight:700}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:15}
+#conn{position:fixed;left:.5rem;top:.5rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--good);z-index:40;opacity:.8}
+#conn.off{background:var(--bad);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+svg .pulse{animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="conn" class="off" title="connection"></div>
+<div id="app">
+  <div id="top">
+    <div class="brand"><div class="logo">🏔️</div><div><b id="ttl">The Manuscript Expedition</b><small id="sub">Navigating Artificial Intelligence for Medical Research</small></div></div>
+    <div id="rpill"></div>
+    <div id="joinmini"></div>
+  </div>
+  <div id="body">
+    <section id="main"></section>
+    <aside id="side"><div id="scene"></div><div id="meter" class="meter"></div><div id="extra"></div></aside>
+  </div>
+  <div id="chips"></div>
+</div>
+<div id="ctl" hidden>
+  <button id="go" type="button">…</button>
+  <button id="plus" type="button" title="Add 15 seconds (+)">+15s</button>
+  <button id="cfg" type="button" title="Settings (S)">⚙ Settings</button>
+  <button id="hide" type="button" title="Hide controls (H)">Hide</button>
+</div>
+<div id="drawer" hidden></div>
+<div id="toast"></div>
+<canvas id="cf"></canvas>
+<script src="/qr.js"></script>
+<script src="/scenes.js"></script>
+<script>
+(function(){
+'use strict';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const SH = ['▲','◆','●','■'], LT = 'ABCD', CL = ['a','b','c','d'];
+const KEY = new URLSearchParams(location.search).get('key') || '';
+let S = null, offset = 0, lastMain = '', lastExtra = '', lastChips = '', lastDrawer = '', lastJoin = '', hostHidden = false, busy = false;
+let confettiFor = '';
+let numEl = null, numFrom = 0, numTo = 0, numT0 = 0, first = true;
+
+const zcol = (p) => (p == null ? '#6c8c97' : p >= 75 ? '#2fb06a' : p >= 50 ? '#e0a82e' : '#c0584a');
+const zcls = (p) => (p >= 75 ? 'g' : p >= 50 ? 'y' : 'r');
+const srvNow = () => Date.now() + offset;
+const shortUrl = (u) => String(u || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+function qrSvg(url) {
+  try {
+    const q = qrcode(0, 'M'); q.addData(url); q.make();
+    const n = q.getModuleCount(); let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + 3) + ',' + (r + 3) + 'h1v1h-1z';
+    return '<svg viewBox="0 0 ' + (n + 6) + ' ' + (n + 6) + '" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#0a1b29"/></svg>';
+  } catch (e) { return '<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#fff"/></svg>'; }
+}
+
+/* ============================================================ scene (mountain) */
+const TRAIL = [[62,402],[290,392],[520,374],[400,340],[205,320],[420,292],[540,252],[360,238],[470,202],[415,166],[455,126],[430,72]];
+function catmull(p) {
+  let d = 'M' + p[0][0] + ',' + p[0][1];
+  for (let i = 0; i < p.length - 1; i++) {
+    const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ' C' + c1[0].toFixed(1) + ',' + c1[1].toFixed(1) + ' ' + c2[0].toFixed(1) + ',' + c2[1].toFixed(1) + ' ' + p2[0] + ',' + p2[1];
+  }
+  return d;
+}
+let trailEl, doneEl, partyEl, partyLbl, curT = 0, tgtT = 0, tweenFrom = 0, tweenT0 = 0, sceneReady = false, campEls = [], L = 1;
+function initScene() {
+  const d = catmull(TRAIL);
+  const stars = Array.from({ length: 34 }, (_, i) => { const x = (i * 97) % 600, y = (i * 53) % 150; return '<circle cx="' + x + '" cy="' + y + '" r="' + (i % 3 ? 1 : 1.6) + '" fill="#fff" opacity="' + (0.25 + (i % 5) * 0.12) + '"/>'; }).join('');
+  $('#scene').innerHTML = `<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" id="sv" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="s1" offset="0" stop-color="#091a28"/><stop class="s2" offset=".55" stop-color="#1a4a5e"/><stop class="s3" offset="1" stop-color="#4b8a97"/></linearGradient>
+    <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d8294"/><stop offset=".55" stop-color="#1f5567"/><stop offset="1" stop-color="#0f3140"/></linearGradient>
+    <clipPath id="mclip"><path d="M0,420 L0,330 L90,250 L140,285 L230,170 L300,215 L430,60 L520,170 L560,140 L600,200 L600,420 Z"/></clipPath>
+  </defs>
+  <rect width="600" height="420" fill="url(#sky)"/>
+  <g id="stars">${stars}</g>
+  <circle id="sun" cx="500" cy="92" r="26" fill="#ffd27a" opacity="0"/>
+  <path d="M0,420 L0,300 L70,232 L150,300 L260,212 L340,282 L600,178 L600,420 Z" fill="#245b6d" opacity=".55"/>
+  <path d="M0,420 L0,330 L90,250 L140,285 L230,170 L300,215 L430,60 L520,170 L560,140 L600,200 L600,420 Z" fill="url(#mt)"/>
+  <g clip-path="url(#mclip)"><polygon points="430,60 520,170 600,200 600,420 478,420 446,300 462,210" fill="#04141d" opacity=".32"/></g>
+  <path d="M430,60 L394,108 L416,100 L431,121 L447,98 L470,109 Z" fill="#eef8fa"/>
+  <path d="M0,420 L0,394 Q150,372 300,398 T600,390 L600,420 Z" fill="#081b26"/>
+  <path id="trail" d="${d}" fill="none" stroke="#ffe2b0" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".85"/>
+  <path id="trailDone" d="${d}" fill="none" stroke="#ffb454" stroke-width="5" stroke-linecap="round"/>
+  <g id="camps"></g>
+  <text x="62" y="404" font-size="26" text-anchor="middle" id="tent">⛺</text>
+  <g id="party"><circle class="pulse" r="13" fill="#ffb454" opacity=".6"/><circle r="14" fill="#0b2a38" stroke="#ffb454" stroke-width="3"/><text y="7" font-size="19" text-anchor="middle">🧗</text>
+    <g transform="translate(0,-30)"><rect x="-44" y="-13" width="88" height="22" rx="11" fill="#06161f" stroke="#ffb454" stroke-width="2"/><text id="plbl" y="3" font-size="12" font-weight="800" text-anchor="middle" fill="#ffe7c2" font-family="Trebuchet MS,Segoe UI,sans-serif">Base Camp</text></g></g>
+</svg>`;
+  trailEl = $('#trail'); doneEl = $('#trailDone'); partyEl = $('#party'); partyLbl = $('#plbl');
+  L = trailEl.getTotalLength(); doneEl.style.strokeDasharray = L; doneEl.style.strokeDashoffset = L;
+  const g = $('#camps'); campEls = [];
+  for (let j = 1; j <= 8; j++) {
+    const pt = trailEl.getPointAtLength((j / 8) * L - (j === 8 ? 0.5 : 0));
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    el.setAttribute('transform', 'translate(' + pt.x + ',' + pt.y + ')');
+    el.innerHTML = '<circle r="' + (j === 8 ? 15 : 12) + '" fill="#10303e" stroke="#6c8c97" stroke-width="3"/><text y="5" font-size="13" font-weight="800" text-anchor="middle" fill="#cfe6eb" font-family="Trebuchet MS,Segoe UI,sans-serif">' + j + '</text>' + (j === 8 ? '<text y="-19" font-size="20" text-anchor="middle">🚩</text>' : '');
+    g.appendChild(el); campEls.push(el);
+  }
+  sceneReady = true; placeParty(0);
+}
+function placeParty(t) {
+  const len = Math.max(0.5, Math.min(L - 0.5, t * L));
+  const pt = trailEl.getPointAtLength(len);
+  partyEl.setAttribute('transform', 'translate(' + pt.x + ',' + pt.y + ')');
+  doneEl.style.strokeDashoffset = String(L - t * L);
+}
+function trailT(s) {
+  if (s.stage === 'final') return 1;
+  if (s.stage === 'lobby' || !s.zone) return 0;
+  const z = s.party.zones[s.zone.idx];
+  return (s.zone.idx + z.closed / z.nq) / 8;
+}
+function updateScene(s) {
+  if (!sceneReady) return;
+  const post = s.round === 'post';
+  const sv = $('#sv');
+  sv.querySelector('.s1').setAttribute('stop-color', post ? '#2b2a4a' : '#091a28');
+  sv.querySelector('.s2').setAttribute('stop-color', post ? '#b0596a' : '#1a4a5e');
+  sv.querySelector('.s3').setAttribute('stop-color', post ? '#ffb26b' : '#4b8a97');
+  $('#stars').setAttribute('opacity', post ? '.25' : '1'); $('#sun').setAttribute('opacity', post ? '.95' : '0');
+  campEls.forEach((el, i) => {
+    const z = s.party.zones[i], c = el.querySelector('circle'), tx = el.querySelector('text');
+    const cur = s.zone && s.zone.idx === i && s.stage !== 'final' && s.stage !== 'lobby' && !z.done;
+    if (z.done) { c.setAttribute('fill', zcol(z.pct)); c.setAttribute('stroke', '#fff'); tx.setAttribute('fill', '#06161f'); }
+    else if (cur) { c.setAttribute('fill', '#ffb454'); c.setAttribute('stroke', '#fff'); tx.setAttribute('fill', '#2a1700'); }
+    else { c.setAttribute('fill', '#10303e'); c.setAttribute('stroke', '#6c8c97'); tx.setAttribute('fill', '#cfe6eb'); }
+  });
+  partyLbl.textContent = s.stage === 'final' ? 'Summit!' : s.zone && s.stage !== 'lobby' ? 'Camp ' + (s.zone.idx + 1) + ' · ' + s.zone.short : 'Base Camp';
+  const t = trailT(s);
+  if (Math.abs(t - tgtT) > 1e-6) { if (first) { curT = tgtT = t; placeParty(t); } else { tweenFrom = curT; tgtT = t; tweenT0 = performance.now(); } }
+}
+(function frame(now) {
+  if (sceneReady && curT !== tgtT) {
+    const k = Math.min(1, (now - tweenT0) / 1400), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    curT = k >= 1 ? tgtT : tweenFrom + (tgtT - tweenFrom) * e; placeParty(curT);
+  }
+  tickTimer(); tickNum(now);
+  requestAnimationFrame(frame);
+})(performance.now());
+
+/* ============================================================ altitude meter */
+function renderMeter(s) {
+  const p = s.party, pct = Math.max(0, Math.min(100, (100 * p.alt) / p.maxAlt));
+  if (!$('#mfill')) {
+    $('#meter').innerHTML = '<div class="mhead"><span id="mlbl">Expedition altitude</span><b id="altv">0 m</b></div><div class="mtrack"><i id="mfill"></i><div id="mghost"><span id="mgl"></span></div></div><div class="mscale"><span>0</span><span>2,000</span><span>4,000</span><span>6,000</span><span>8,000 m</span></div>';
+    numEl = $('#altv');
+  }
+  $('#mfill').style.width = pct + '%';
+  const to = Math.round(p.alt);
+  if (to !== numTo) { numFrom = parseFloat(numEl.dataset.v || '0'); numTo = to; numT0 = performance.now(); }
+  $('#mlbl').textContent = s.round === 'post' ? 'Summit Push altitude' : 'Base Camp altitude';
+  const g = $('#mghost');
+  if (s.round === 'post' && s.preAlt != null) { g.style.display = 'block'; g.style.left = Math.min(100, (100 * s.preAlt) / p.maxAlt) + '%'; $('#mgl').textContent = '⛺ Base Camp ' + fmt(s.preAlt) + ' m'; }
+  else g.style.display = 'none';
+}
+function tickNum(now) {
+  if (!numEl) return;
+  const k = Math.min(1, (now - numT0) / 1200), v = numFrom + (numTo - numFrom) * (1 - Math.pow(1 - k, 3));
+  numEl.dataset.v = v; numEl.textContent = fmt(v) + ' m';
+}
+
+/* ============================================================ views */
+function weightPill(s, w) { const x = (s.weights || {})[w] || {}; return '<span class="pill">' + esc(x.emoji) + ' ' + esc(x.label) + ' ' + esc(x.short) + ' · ' + (w * 100) + ' XP</span>'; }
+function zoneRows(s, f) {
+  return s.zones.map((z, i) => {
+    if (f.zonePairs) { const zp = f.zonePairs[i], a = Math.round(zp.pre), b = Math.round(zp.post); return '<div class="zr"><span class="nm">' + esc(z.emoji) + ' ' + esc(z.short) + '</span><div class="zb two"><i class="pre" style="width:' + a + '%"></i><i class="now ' + zcls(b) + '" style="width:' + b + '%"></i></div><b>' + b + '%</b></div>'; }
+    const p = Math.round(f.zones[i].pct);
+    return '<div class="zr"><span class="nm">' + esc(z.emoji) + ' ' + esc(z.short) + '</span><div class="zb"><i class="' + zcls(p) + '" style="width:' + p + '%"></i></div><b>' + p + '%</b></div>';
+  }).join('');
+}
+function moodFor(s) {
+  const i = s.zone ? s.zone.idx : 0, prev = i > 0 ? s.party.zones[i - 1] : null, pp = prev && prev.done ? Math.round(prev.pct) : null;
+  return pp == null ? (s.round === 'post' ? 'sunny' : 'calm') : pp >= 70 ? 'sunny' : pp < 45 ? 'storm' : 'calm';
+}
+const MEDAL = ['🥇', '🥈', '🥉'];
+function boardHTML(rows, title) {
+  if (!rows || !rows.length) return '';
+  return '<div class="panel"><h3>' + esc(title) + '</h3>' + rows.map((r) => '<div class="brow"><span class="rk">' + (r.rank <= 3 ? MEDAL[r.rank - 1] : r.rank) + '</span><span class="nm">' + esc(r.name) + '</span><span class="xp">' + fmt(r.pts) + '</span></div>').join('') + '</div>';
+}
+function teamsHTML(teams) {
+  if (!teams || !teams.length) return '';
+  const mx = Math.max(1, ...teams.map((t) => t.avgPts));
+  return '<div class="panel"><h3>Team race · avg XP per climber</h3>' + teams.map((t) => '<div class="tb" style="--c:' + esc(t.color) + '"><span>' + esc(t.emoji) + ' ' + esc(t.name.replace('Team ', '')) + '</span><div class="bar"><i style="width:' + (100 * t.avgPts / mx) + '%"></i></div><b>' + fmt(t.avgPts) + '</b></div>').join('') + '</div>';
+}
+function mainHTML(s) {
+  const ri = s.roundInfo;
+  if (s.stage === 'lobby') {
+    const post = s.round === 'post';
+    return '<div class="hero"><div><div class="eyebrow">' + esc(ri.tagline) + '</div><h1>' + (post ? 'The Summit Push' : esc(s.title)) + '</h1><h2>' + (post ? 'Welcome back, climbers. Same mountain, new altitude.' : esc(s.subtitle)) + '</h2></div>'
+      + '<div class="joinrow"><div class="qrbig">' + qrSvg(s.joinUrl) + '</div><div class="joininfo"><div class="lbl">Scan to join on your phone</div><div class="url">' + esc(shortUrl(s.joinUrl)) + '</div><div class="how">' + (post ? 'Use the <b>same codename</b> as in Base Camp so we can measure your climb.' : 'Pick a codename (not your real name), choose a team, and wait for the guide.') + '</div></div></div>'
+      + '<div style="display:flex;align-items:baseline;gap:.8em;flex:none"><span class="cnt" id="ccount">0 climbers</span><span class="muted" style="font-size:.7em">' + (post ? '⛺ = returning from Base Camp' : 'tents are going up…') + '</span></div><div id="tents"></div></div>';
+  }
+  if (s.stage === 'story') {
+    const z = s.zone, i = z.idx, post = s.round === 'post';
+    const prev = i > 0 ? s.party.zones[i - 1] : null, pp = prev && prev.done ? Math.round(prev.pct) : null;
+    const mood = pp == null ? (post ? 'sunny' : 'calm') : pp >= 70 ? 'sunny' : pp < 45 ? 'storm' : 'calm';
+    let narr;
+    if (pp == null) narr = post ? 'Dawn on the summit push. You have been here before; this time, climb higher.' : 'The expedition sets out. The skies are clear, for now.';
+    else if (mood === 'sunny') narr = 'Camp ' + i + ' behind you: ' + pp + '% mastery. The skies clear and the party moves fast.';
+    else if (mood === 'storm') narr = 'Camp ' + i + ' was rough: only ' + pp + '% mastery. Storm clouds gather, so every correct answer now clears the sky.';
+    else narr = 'Camp ' + i + ' behind you: ' + pp + '% mastery. Steady weather. Keep the party together.';
+    return '<div class="story2">' + Scenes.svg(i, mood, post) + '<div class="row"><span class="camp">CAMP ' + (i + 1) + ' OF ' + z.n + '</span></div><h1>' + esc(z.emoji) + ' ' + esc(z.name) + '</h1><p>' + esc(z.story) + '</p><div class="narr">' + esc(narr) + '</div><div class="meta">' + z.nq + ' question' + (z.nq === 1 ? '' : 's') + ' · steeper terrain is worth more XP · book session ' + z.session + '</div></div>';
+  }
+  if (s.stage === 'question') {
+    const q = s.q;
+    return '<div class="qhead"><span class="pill">' + esc(s.zone.emoji) + ' Camp ' + (s.zone.idx + 1) + ' · Q' + (q.idx + 1) + '/' + q.n + '</span>' + weightPill(s, q.weight) + '<span class="timer" id="timer">' + q.time + '</span></div>'
+      + '<div class="qtext">' + esc(q.text) + '</div><div class="opts">' + q.options.map((t, i) => '<div class="opt ' + CL[i] + '"><span class="sh">' + SH[i] + '</span><span class="tx"><b>' + LT[i] + '.</b> ' + esc(t) + '</span></div>').join('') + '</div><div class="tline"><i id="tfill"></i></div>';
+  }
+  if (s.stage === 'result') {
+    const q = s.q, r = s.result, z = s.party.zones[s.zone.idx];
+    const recap = z.done ? '<div class="recap">🏕️ Camp ' + (s.zone.idx + 1) + ' conquered · ' + Math.round(z.pct) + '% group mastery in “' + esc(s.zone.name) + '”</div>' : '';
+    if (!r.reveal) {
+      return recap + '<div class="story2">' + Scenes.svg(s.zone.idx, moodFor(s), s.round === 'post') + '<div class="lockrow"><span class="emo2">🔒</span><div><h2>Answers locked</h2><p><b>' + r.answered + '</b> of ' + Math.max(r.answered, s.counts.eligible) + ' climbers answered. Watch the party climb →</p></div></div></div>';
+    }
+    const tot = Math.max(1, r.answered);
+    return recap + '<div class="rhead"><b>' + Math.round(r.pctCorrect) + '%</b> of the party conquered this slope · ' + weightPill(s, q.weight) + '</div><div class="ropts">'
+      + q.options.map((t, i) => '<div class="ropt ' + CL[i] + ' ' + (i === r.correct ? 'right' : 'dim') + '"><i class="fill" data-w="' + (100 * r.dist[i] / tot) + '"></i><span class="sh">' + (i === r.correct ? '✓' : SH[i]) + '</span><span class="tx"><b>' + LT[i] + '.</b> ' + esc(t) + '</span><span class="n">' + r.dist[i] + '</span></div>').join('')
+      + '</div><div class="expl">' + esc(r.explain) + '<small>📖 ' + esc(r.ref) + '</small></div>';
+  }
+  /* final */
+  const f = s.final;
+  let head, left, right;
+  if (s.round === 'post') {
+    const p = f.pairs || {};
+    head = '<div class="fhead"><div class="eyebrow">Summit Push complete</div><h1>' + (p.n ? 'From <b>' + fmt((100 * p.meanPre / 100) * 80) + ' m</b> to <b>' + fmt((p.meanPost / 100) * 8000) + ' m</b>' : 'The party reached <b>' + fmt(f.altitude) + ' m</b>') + '</h1><div class="gainrow">'
+      + (p.n ? '<span class="gain">' + (p.gain >= 0 ? '+' : '−') + Math.abs(p.gain).toFixed(1) + ' percentage points</span>' + (p.hake != null && p.gain > 0 ? '<span class="gain">closed ' + Math.round(p.hake * 100) + '% of the learning gap</span>' : '') + '<span class="gain n">' + p.n + ' paired climbers</span>' : '<span class="gain n">No Base Camp data to compare</span>')
+      + '<span class="gain n">' + f.n + ' in this round</span></div></div>';
+    left = '<div class="panel"><h3>Trail map · Base Camp (faint) vs Summit</h3>' + (f.zonePairs ? zoneRows(s, f) : zoneRows(s, f)) + '</div>';
+    right = (f.gainers && f.gainers.length ? '<div class="panel"><h3>🚀 Most improved</h3>' + f.gainers.map((g, i) => '<div class="brow"><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(g.name) + '</span><span class="xp">+' + g.gain.toFixed(0) + ' pp</span></div>').join('') + '</div>' : '') + boardHTML(s.board ? s.board.slice(0, 5) : [], 'Top climbers');
+  } else {
+    head = '<div class="fhead"><div class="eyebrow">Base Camp reached</div><h1>The party stands at <b>' + fmt(f.altitude) + ' m</b></h1><div class="gainrow"><span class="gain n">' + f.n + ' climbers</span><span class="gain n">mean mastery ' + Math.round(f.meanPct) + '%</span><span class="gain n">Summit = 8,000 m</span></div></div>';
+    left = '<div class="panel"><h3>Trail map · where the storms are</h3>' + zoneRows(s, f) + '</div>';
+    right = boardHTML(s.board ? s.board.slice(0, 6) : [], 'Top climbers');
+  }
+  return head + '<div class="fgrid"><div class="fcol">' + left + '</div><div class="fcol">' + right + teamsHTML(s.teams) + '</div></div>';
+}
+function extraHTML(s) {
+  if (s.stage === 'question') {
+    return '<div class="ready"><div class="ring" id="ring"></div><div><b id="rdy">0</b><small id="rdyl">climbers locked in</small></div></div>';
+  }
+  if (s.stage === 'result') return boardHTML(s.board ? s.board.slice(0, 5) : [], 'Leaderboard') + teamsHTML(s.teams);
+  if (s.stage === 'lobby') return '<div class="panel"><h3>How it works</h3><div style="font-size:.78rem;line-height:1.5;color:#d7ecef">Every correct answer adds to the <b>party’s altitude</b>. Heavier questions are worth more. Together you decide how high the expedition climbs.</div></div>';
+  return '';
+}
+function chipsHTML(s) {
+  return s.zones.map((z, i) => {
+    const pz = s.party.zones[i], cur = s.zone && s.zone.idx === i && s.stage !== 'lobby' && s.stage !== 'final' && !pz.done;
+    return '<div class="zc ' + (pz.done ? 'done' : cur ? 'cur' : '') + '" style="--c:' + zcol(pz.pct) + '"><span class="n">' + (i + 1) + '</span><span class="t">' + esc(z.emoji) + ' ' + esc(z.short) + '</span></div>';
+  }).join('');
+}
+function updateTents(names) {
+  const box = $('#tents'); if (!box) return;
+  const want = new Map(names.map((n) => [n.name, n])), have = new Map();
+  [...box.children].forEach((el) => { if (!want.has(el.dataset.n)) el.remove(); else have.set(el.dataset.n, el); });
+  names.forEach((n) => {
+    if (have.has(n.name)) return;
+    const t = (S.teamsInfo || []).find((x) => x.id === n.team);
+    const el = document.createElement('span'); el.className = 'tent' + (n.back ? ' back' : ''); el.dataset.n = n.name;
+    if (t) el.style.setProperty('--c', t.color);
+    el.textContent = (n.back ? '⛺ ' : '') + (t ? t.emoji + ' ' : '') + n.name; box.appendChild(el);
+  });
+  const c = $('#ccount'); if (c) c.textContent = S.counts.players + ' climber' + (S.counts.players === 1 ? '' : 's');
+}
+function fitMain() {
+  const m = $('#main'); let k = 1; m.style.setProperty('--k', '1'); let g = 0;
+  while (m.scrollHeight > m.clientHeight + 2 && k > 0.45 && g++ < 16) { k -= 0.04; m.style.setProperty('--k', k.toFixed(2)); }
+}
+function tickTimer() {
+  if (!S || S.stage !== 'question' || !S.q) return;
+  const total = Math.max(1, S.q.deadline - S.q.openedAt), left = Math.max(0, S.q.deadline - srvNow());
+  const t = $('#timer'), f = $('#tfill');
+  if (t) { t.textContent = Math.ceil(left / 1000); t.classList.toggle('low', left < 6000); }
+  if (f) f.style.transform = 'scaleX(' + Math.min(1, left / total) + ')';
+}
+function updateLive(s) {
+  if (s.stage === 'question') {
+    const el = Math.max(s.counts.answered, s.counts.eligible, 1);
+    const ring = $('#ring'); if (ring) ring.style.setProperty('--p', (100 * s.counts.answered / el) + '%');
+    const r = $('#rdy'); if (r) r.textContent = s.counts.answered + ' / ' + el;
+  }
+  if (s.stage === 'lobby') updateTents(s.names || []);
+}
+
+/* ============================================================ render */
+function render() {
+  const s = S; if (!s) return;
+  $('#app').className = (s.host && !hostHidden ? 'hostbar ' : '') + 'st-' + s.stage;
+  $('#ttl').textContent = s.title; $('#sub').textContent = s.subtitle;
+  $('#rpill').textContent = s.roundInfo.name + ' · ' + s.roundInfo.tagline.replace(/^Round \d - /, '');
+  const mini = s.stage === 'lobby' ? '' : '<div><b>Join: ' + esc(shortUrl(s.joinUrl)) + '</b>late? scan me</div><div class="qrs">' + qrSvg(s.joinUrl) + '</div>';
+  if (mini !== lastJoin) { lastJoin = mini; $('#joinmini').innerHTML = mini; }
+  const m = mainHTML(s);
+  if (m !== lastMain) {
+    lastMain = m; $('#main').innerHTML = m; fitMain();
+    document.querySelectorAll('.ropt .fill').forEach((el) => { requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = el.dataset.w + '%'; })); });
+  }
+  const x = extraHTML(s); if (x !== lastExtra) { lastExtra = x; $('#extra').innerHTML = x; }
+  const c = chipsHTML(s); if (c !== lastChips) { lastChips = c; $('#chips').innerHTML = c; }
+  renderMeter(s); updateScene(s); first = false; updateLive(s);
+  if (s.stage === 'final') { const k = s.round + (s.final ? s.final.n : 0); if (confettiFor !== s.round) { confettiFor = s.round; fireConfetti(s.round === 'post' ? 6500 : 3000); } } else confettiFor = '';
+  renderHost(s);
+}
+
+/* ============================================================ host controls */
+function primary(s) {
+  switch (s.stage) {
+    case 'lobby': return s.round === 'pre' ? ['▶  Start Base Camp', false] : ['▶  Start Summit Push', false];
+    case 'story': return ['▶  Open question', false];
+    case 'question': return ['⏹  Close question', false];
+    case 'result': { if (s.qi + 1 >= s.nq) return ['🏁  Finish round', false]; return [s.zones.some((z) => z.qStart === s.qi + 1) ? '▶  Next camp' : '▶  Next question', false]; }
+    case 'final': return s.round === 'pre' ? ['🚩  Prepare Summit Push', false] : ['🎉  Expedition complete', true];
+    default: return ['…', true];
+  }
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = 'none'; }, 3500); }
+async function act(action, extra) {
+  try {
+    const r = await fetch('/api/host', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-host-key': KEY }, body: JSON.stringify(Object.assign({ action }, extra || {})) });
+    if (r.status === 403) toast('Wrong host key. Open the /host?key=… link shown in the server window.');
+  } catch (e) { toast('Could not reach the server'); }
+}
+function press() { if (!S || !S.host || busy) return; const [, dis] = primary(S); if (dis) return; busy = true; act('next'); setTimeout(() => { busy = false; }, 700); }
+function renderHost(s) {
+  const ctl = $('#ctl');
+  ctl.hidden = !(s.host && !hostHidden);
+  if (!s.host) { $('#drawer').hidden = true; return; }
+  const [label, dis] = primary(s);
+  const g = $('#go'); g.textContent = label; g.disabled = dis;
+  $('#plus').style.display = s.stage === 'question' ? '' : 'none';
+  if (!$('#drawer').hidden) drawDrawer(s);
+}
+function drawDrawer(s) {
+  const st = s.settings, sig = JSON.stringify([st, s.hostCounts, s.candidates, s.round, s.counts.players]);
+  if (sig === lastDrawer) return; lastDrawer = sig;
+  const cb = (k, v, t, hint) => '<label><input type="checkbox" data-k="' + k + '"' + (v ? ' checked' : '') + '><span>' + t + (hint ? '<small>' + hint + '</small>' : '') + '</span></label>';
+  const q = '?key=' + encodeURIComponent(KEY);
+  $('#drawer').innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:1rem">⚙ Settings</b><button id="dclose" type="button">Close ✕</button></div>'
+    + '<h3>Round 1 · Base Camp (pre-test)</h3>' + cb('instant.pre', st.instant && st.instant.pre, 'Show each climber the answer right after they answer', 'Keep OFF for a clean pre-test.') + cb('reveal.pre', st.reveal.pre, 'Reveal answers after each question', 'Keep OFF for a clean pre-test: participants should not learn the answers before the workshop.') + cb('liveBoard.pre', st.liveBoard.pre, 'Show live leaderboard')
+    + '<h3>Round 2 · Summit Push (post-test)</h3>' + cb('instant.post', st.instant && st.instant.post, 'Show each climber the answer right after they answer (on their phone)', 'Recommended for the post-test.') + cb('reveal.post', st.reveal.post, 'Reveal answers + explanations on the big screen') + cb('liveBoard.post', st.liveBoard.post, 'Show live leaderboard')
+    + '<h3>General</h3>' + cb('speedBonus', st.speedBonus, 'Speed bonus XP', 'Up to +50% XP for faster correct answers. Assessment scores ignore speed.') + cb('teams', st.teams, 'Team race') + cb('autoClose', st.autoClose, 'Close question when everyone has answered') + cb('joinLocked', st.joinLocked, 'Lock joining (new codenames)', 'Returning codenames can still reconnect.')
+    + '<h3>Join link shown on screen</h3><input type="text" id="jurl" value="' + esc(st.joinUrl || '') + '" placeholder="auto: ' + esc((s.candidates && s.candidates[0]) || 'http://…') + '"><small>Using a tunnel or hosting site? Paste its https:// address here and the QR updates.</small>'
+    + '<div class="row">' + (s.candidates || []).map((u) => '<button type="button" data-u="' + esc(u) + '">' + esc(shortUrl(u)) + '</button>').join('') + '<button type="button" data-u="">auto</button></div>'
+    + '<h3>Round control</h3><div class="row"><button type="button" data-r="pre">Go to Base Camp lobby</button><button type="button" data-r="post">Go to Summit Push lobby</button></div><button type="button" id="restart">Restart the current round (clears its answers)</button>'
+    + '<h3>Rehearsal</h3><small>Demo climbers answer by themselves so you can preview the screen. They are excluded from exports.</small><div class="row"><button type="button" id="bots">+ 40 demo climbers</button><button type="button" id="nobots">Remove demo climbers (' + ((s.hostCounts && s.hostCounts.bots) || 0) + ')</button></div>'
+    + '<h3>Data (' + s.counts.players + ' players)</h3><div class="row"><a class="btn" href="/export/paired.csv' + q + '" target="_blank">⬇ Paired pre/post CSV</a><a class="btn" href="/export/responses.csv' + q + '" target="_blank">⬇ Every response CSV</a></div>'
+    + '<h3>Danger zone</h3><button type="button" class="danger" id="reset">Reset everything (new session)</button><small>A backup of the current data is saved first.</small>';
+}
+$('#drawer').addEventListener('change', (e) => {
+  const k = e.target.dataset && e.target.dataset.k;
+  if (k) { act('settings', { set: { [k]: e.target.checked } }); }
+  if (e.target.id === 'jurl') act('settings', { set: { joinUrl: e.target.value } });
+});
+$('#drawer').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'dclose') { $('#drawer').hidden = true; return; }
+  if (b.dataset.u !== undefined) { act('settings', { set: { joinUrl: b.dataset.u } }); return; }
+  if (b.dataset.r) { if (confirm('Switch to the ' + (b.dataset.r === 'pre' ? 'Base Camp' : 'Summit Push') + ' lobby? Existing answers are kept.')) act('round', { round: b.dataset.r }); return; }
+  if (b.id === 'bots') act('addBots', { n: 40 });
+  if (b.id === 'nobots') act('clearBots');
+  if (b.id === 'restart') { if (confirm('Clear all answers of the CURRENT round and return to its lobby?')) act('restartRound'); }
+  if (b.id === 'reset') { if (confirm('Reset EVERYTHING (all players and answers)? Download the CSV first if you need it. A backup file is kept on the server.')) act('reset'); }
+});
+$('#go').onclick = press;
+$('#plus').onclick = () => act('extend', { sec: 15 });
+$('#cfg').onclick = () => { const d = $('#drawer'); d.hidden = !d.hidden; lastDrawer = ''; if (!d.hidden && S) drawDrawer(S); };
+$('#hide').onclick = () => { hostHidden = true; render(); };
+document.addEventListener('keydown', (e) => {
+  if (!S || !S.host || /INPUT|TEXTAREA/.test((e.target.tagName || ''))) return;
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); press(); }
+  else if (e.key === 'c' || e.key === 'C') act('close');
+  else if (e.key === '+' || e.key === '=') act('extend', { sec: 15 });
+  else if (e.key === 'h' || e.key === 'H') { hostHidden = !hostHidden; render(); }
+  else if (e.key === 's' || e.key === 'S') $('#cfg').click();
+  else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+});
+window.addEventListener('resize', () => { fitMain(); });
+
+/* ============================================================ confetti */
+function fireConfetti(ms) {
+  const cv = $('#cf'), cx = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ['#ffb454', '#35c27a', '#2e86ab', '#ef6a5b', '#f2b930', '#fff'];
+  const ps = Array.from({ length: 170 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, r: 4 + Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6, va: (Math.random() - .5) * .3 }));
+  const t0 = performance.now();
+  (function step(now) {
+    const k = (now - t0) / ms; cx.clearRect(0, 0, cv.width, cv.height);
+    if (k >= 1) return;
+    ps.forEach((p) => { p.x += p.vx; p.y += p.vy; p.a += p.va; cx.save(); cx.globalAlpha = Math.min(1, 2 * (1 - k)); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore(); });
+    requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ============================================================ connect */
+initScene();
+const ES = new EventSource('/events?role=screen&key=' + encodeURIComponent(KEY));
+ES.onopen = () => $('#conn').classList.remove('off');
+ES.onerror = () => $('#conn').classList.add('off');
+ES.addEventListener('state', (e) => { S = JSON.parse(e.data); offset = S.now - Date.now(); busy = false; $('#conn').classList.remove('off'); render(); });
+})();
+</script>
+</body>
+</html>

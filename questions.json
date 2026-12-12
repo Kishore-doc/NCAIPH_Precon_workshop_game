@@ -1,0 +1,258 @@
+{
+  "title": "The Manuscript Expedition",
+  "subtitle": "Navigating Artificial Intelligence for Medical Research",
+  "attribution": "Questions adapted from \"Navigating Artificial Intelligence for Medical Research\" (1st ed., 2026) by Pritish Baskaran T B, Revadi G, Vimal M and Rajesh D.",
+  "rounds": {
+    "pre": { "name": "Base Camp", "tagline": "Round 1 - chart where you stand" },
+    "post": { "name": "Summit Push", "tagline": "Round 2 - see how far you climbed" }
+  },
+  "scoring": { "basePerWeight": 100, "speedBonusMaxFraction": 0.5 },
+  "weights": {
+    "1": { "label": "Gentle slope", "short": "x1", "emoji": "🟢" },
+    "2": { "label": "Steep climb", "short": "x2", "emoji": "🟠" },
+    "3": { "label": "Summit ridge", "short": "x3", "emoji": "🔴" }
+  },
+  "teams": [
+    { "id": "pico", "name": "Team PICO", "emoji": "🧭", "color": "#2a9d8f" },
+    { "id": "finer", "name": "Team FINER", "emoji": "🔭", "color": "#e76f51" },
+    { "id": "smart", "name": "Team SMART", "emoji": "🎯", "color": "#e9c46a" },
+    { "id": "create", "name": "Team CREATE", "emoji": "🧩", "color": "#8ab17d" },
+    { "id": "score", "name": "Team SCORE", "emoji": "🧗", "color": "#7b7fe0" },
+    { "id": "imrad", "name": "Team IMRAD", "emoji": "📝", "color": "#f28482" }
+  ],
+  "zones": [
+    { "id": "z1", "name": "Hallucinations in the Hype", "short": "Hype", "emoji": "🌫️", "session": 1,
+      "story": "The valley is thick with buzzwords. Not every confident voice knows the way. Learn to tell a mirage from a map." },
+    { "id": "z2", "name": "Stop... This Is Your Limit!", "short": "Limits", "emoji": "🚧", "session": 2,
+      "story": "A ranger stops you at the gate: some trails are off-limits. Know what AI may do, and what only you can answer for." },
+    { "id": "z3", "name": "Poking the Bear", "short": "Prompts", "emoji": "🐻", "session": 3,
+      "story": "The bear is the prompt. Poke it with the right words and it guides you; poke it badly and it growls nonsense." },
+    { "id": "z4", "name": "Build the Scaffold", "short": "Scaffold", "emoji": "🏗️", "session": 4,
+      "story": "Before the steep part, build the scaffold: a question worth asking and a design strong enough to hold it." },
+    { "id": "z5", "name": "Only the Gist...!", "short": "Evidence", "emoji": "📚", "session": 5,
+      "story": "The library cliffs rise ahead: a thousand papers, one pass. Find the evidence without drowning in it." },
+    { "id": "z6", "name": "Let the Number Genie Out", "short": "Numbers", "emoji": "🧞", "session": 6,
+      "story": "The number genie grants wishes, but only if you word them precisely. Mind your distributions." },
+    { "id": "z7", "name": "Make No Mistakes", "short": "Polish", "emoji": "✍️", "session": 7,
+      "story": "Frostbitten drafts need care. Proofread, edit, format, but keep your own hand on the pen." },
+    { "id": "z8", "name": "Citing a Paper from 2047?", "short": "Citations", "emoji": "🏔️", "session": 8,
+      "story": "The final ridge is lined with phantom citations. Verify every reference before you plant your flag." }
+  ],
+  "questions": [
+    {
+      "id": "q01", "zone": "z1", "weight": 1, "time": 20,
+      "text": "A generative AI tool gives a fluent, confident-sounding answer that turns out to be factually wrong or partly invented. What is this called?",
+      "options": ["Tokenisation", "Hallucination", "Autoregression", "Overfitting"],
+      "answer": 1,
+      "explain": "Generative AI can sound confident even when it is incomplete or wrong. That is hallucination, which is why every output must be verified by the researcher.",
+      "ref": "Session 2, p.4"
+    },
+    {
+      "id": "q02", "zone": "z1", "weight": 2, "time": 25,
+      "text": "A deep-learning model that detects diabetic retinopathy from retinal scans cannot predict protein structures or hold a conversation with a patient. What does this show about today's biomedical AI?",
+      "options": [
+        "It is Artificial Narrow Intelligence (ANI): powerful, but limited in scope",
+        "It is Artificial General Intelligence that is still being trained",
+        "It is Artificial Superintelligence working in a single domain",
+        "It is rule-based programming, not machine learning"
+      ],
+      "answer": 0,
+      "explain": "Retinal screening, AlphaFold and imaging CNNs are all ANI: tools of exceptional power but limited scope. AGI and ASI remain theoretical.",
+      "ref": "Session 1, p.3"
+    },
+    {
+      "id": "q03", "zone": "z2", "weight": 1, "time": 20,
+      "text": "Can an AI tool such as a chatbot be listed as an author of a medical manuscript?",
+      "options": [
+        "No. It cannot take responsibility for the work or meet authorship criteria",
+        "Yes, if it drafted most of the text",
+        "Yes, if its use is disclosed in the methods",
+        "Only if the journal is open access"
+      ],
+      "answer": 0,
+      "explain": "AI cannot be an author. Humans are solely responsible for all content, including AI-drafted parts, and must be able to defend it. Authorship needs active involvement.",
+      "ref": "Session 2, Table 2.1, p.5"
+    },
+    {
+      "id": "q04", "zone": "z2", "weight": 2, "time": 25,
+      "text": "A journal invites you to peer-review an unpublished manuscript. To save time you consider pasting it into a generative AI tool for a summary. What does the guidance say?",
+      "options": [
+        "Fine, once you remove the authors' names",
+        "Fine, if it is a free tool and you delete the chat afterwards",
+        "Fine, as long as you tell the editor afterwards",
+        "Not appropriate: it breaches confidentiality unless the journal explicitly allows a secure system"
+      ],
+      "answer": 3,
+      "explain": "Uploading unpublished manuscripts to generative AI is a breach of confidentiality with possible legal implications. Reviewers should not use it unless the journal explicitly allows it through a secure system.",
+      "ref": "Session 2, Table 2.1, p.5"
+    },
+    {
+      "id": "q05", "zone": "z2", "weight": 3, "time": 35,
+      "text": "You want AI help to clean a dataset of patient records. Which approach matches the workshop's ethical guidance?",
+      "options": [
+        "Delete patient names, then upload the file to a free cloud chatbot",
+        "Keep clinical data off free or cloud AI platforms and follow the limits set by your institutional ethics committee",
+        "Upload a small sample first, then the full file if the output looks safe",
+        "Upload it, but declare the tool in the paper's acknowledgements"
+      ],
+      "answer": 1,
+      "explain": "Clinical data should not go to freely available or cloud-based AI platforms: consent and data-protection rules, plus re-identification risk even after names are removed. Ethics committees set the boundaries, and any AI use in data handling is reported in the methods.",
+      "ref": "Session 2, Table 2.1, p.5"
+    },
+    {
+      "id": "q06", "zone": "z3", "weight": 1, "time": 20,
+      "text": "You give an AI a clinical vignette with no worked examples and add the phrase \"Let's think step by step\". What does the book call this technique?",
+      "options": ["Few-shot prompting", "Role prompting", "Iterative refinement", "Zero-shot chain-of-thought"],
+      "answer": 3,
+      "explain": "The 'magic phrase' makes the model write out its intermediate reasoning before answering. It helps when you have no examples to give.",
+      "ref": "Session 3, Table 3.1, p.10"
+    },
+    {
+      "id": "q07", "zone": "z3", "weight": 2, "time": 25,
+      "text": "You need the AI to convert messy patient notes into symptoms grouped by organ system, in one exact format. Which prompting approach is best?",
+      "options": [
+        "Zero-shot: describe the task in one line",
+        "Few-shot: show two or three input-to-output examples first",
+        "Zero-shot chain-of-thought: add \"Let's think step by step\"",
+        "Ask for a longer, more detailed answer"
+      ],
+      "answer": 1,
+      "explain": "Few-shot prompting (input-output pairs) shows the model exactly how to format, clean or standardise data, which makes it the choice for structured, technical tasks.",
+      "ref": "Session 3, Tables 3.1-3.2, pp.10-11"
+    },
+    {
+      "id": "q08", "zone": "z3", "weight": 2, "time": 25,
+      "text": "In the book's Reader / Writer / Translator analogy, which model type is described as superior for transformation tasks such as turning a 20-page trial report into a 200-word abstract?",
+      "options": [
+        "Encoder-only (BERT-type), the 'Reader'",
+        "Decoder-only (GPT-type), the 'Writer'",
+        "Encoder-decoder (BART or T5-type), the 'Translator'",
+        "None: summarising needs a rule-based program"
+      ],
+      "answer": 2,
+      "explain": "Encoder-decoder (seq2seq) models read and understand the input like a Reader, then hand that to a decoder that produces a focused output. Summarising and lay-language rewriting are their sweet spot.",
+      "ref": "Session 3, p.8"
+    },
+    {
+      "id": "q09", "zone": "z3", "weight": 3, "time": 35,
+      "text": "Your trial is 50% below its recruitment target because of transport problems, and you want AI to propose strategies. Which framework is built to 'unstick' a research block by stating the current situation and the specific complication?",
+      "options": ["SCORE", "TRACE", "PEEL", "DEEP"],
+      "answer": 0,
+      "explain": "SCORE = Situation, Complication, Objective, Role, Evaluation. TRACE targets a specific audience (e.g. consent forms), PEEL structures paragraphs, and DEEP gives constraint-focused output for code or formatting.",
+      "ref": "Session 3, Tables 3.3-3.5, pp.13-15"
+    },
+    {
+      "id": "q10", "zone": "z4", "weight": 1, "time": 20,
+      "text": "When the AI runs the FINER pass/fail check on your draft research question, what does the letter N ask?",
+      "options": [
+        "Has this exact, focused question already been answered?",
+        "Is the study morally justified, with patient safety and privacy protected?",
+        "Can we do it with our current resources and time?",
+        "Will the results change clinical practice or policy?"
+      ],
+      "answer": 0,
+      "explain": "N is Novel: has this exact, focused question already been answered? The other letters are Feasible, Interesting, Ethical and Relevant.",
+      "ref": "Session 4, Table 4.1, p.16"
+    },
+    {
+      "id": "q11", "zone": "z4", "weight": 2, "time": 30,
+      "text": "Investigators do not assign the exposure. They take people who already have lung cancer plus a comparison group without it, then look back at past smoking. Using the study-design algorithm, this is a...",
+      "options": ["Cohort study", "Cross-sectional study", "Randomised controlled trial", "Case-control study"],
+      "answer": 3,
+      "explain": "No investigator-assigned exposure means observational. With a comparison group it is analytical, and the direction runs from outcome back to exposure: a case-control study.",
+      "ref": "Session 4, Figure 7, p.18"
+    },
+    {
+      "id": "q12", "zone": "z5", "weight": 2, "time": 25,
+      "text": "You are planning a review of how accurately a new rapid test detects a disease compared with a reference standard. Which question framework fits a diagnostic test accuracy review?",
+      "options": ["PEO", "SPIDER", "PIRD", "CoCoPop"],
+      "answer": 2,
+      "explain": "PIRD = Population, Index test, Reference test, Diagnosis of interest. PEO suits risk or cause questions, SPIDER suits qualitative work, and CoCoPop suits incidence or prevalence.",
+      "ref": "Session 5, Table 5.1, p.19"
+    },
+    {
+      "id": "q13", "zone": "z5", "weight": 2, "time": 30,
+      "text": "You must pull sample size and study design from dozens of papers into one comparison table. Which tool from the session is built for this?",
+      "options": ["Semantic Scholar", "ResearchRabbit", "Elicit", "PaperPal"],
+      "answer": 2,
+      "explain": "Elicit extracts data from many papers at once into a matrix. Semantic Scholar finds papers, ResearchRabbit maps citation connections, and PaperPal is a writing assistant.",
+      "ref": "Session 5, Table 5.2, pp.20-21"
+    },
+    {
+      "id": "q14", "zone": "z6", "weight": 1, "time": 20,
+      "text": "In the four-step statistics workflow, at which step must you tell the AI your data's distribution, sample size and whether the groups are paired?",
+      "options": ["The Sculptor", "The Generator", "The Selector", "The Writer"],
+      "answer": 2,
+      "explain": "The Selector chooses the test, and the AI cannot see your raw data. You must supply the assumptions: distribution, sample size, and paired or independent groups.",
+      "ref": "Session 6, Figure 8 and pp.23-24"
+    },
+    {
+      "id": "q15", "zone": "z6", "weight": 2, "time": 30,
+      "text": "Pre-test and post-test scores from the same 15 participants are skewed, not normal. Which test does the cheat sheet recommend to compare them?",
+      "options": ["Paired t-test", "Mann-Whitney U test", "Kruskal-Wallis test", "Wilcoxon signed-rank test"],
+      "answer": 3,
+      "explain": "Same participants measured twice means paired data. With skewed, small-sample data the non-parametric choice is the Wilcoxon signed-rank test. Mann-Whitney is for independent groups.",
+      "ref": "Session 6, Table 6.1, p.25"
+    },
+    {
+      "id": "q16", "zone": "z6", "weight": 3, "time": 35,
+      "text": "You ask an AI to pick a statistical test but never mention that your sample is small and skewed. What does the workshop warn will happen?",
+      "options": [
+        "It will ask about your distribution before answering",
+        "It will automatically choose a non-parametric test to be safe",
+        "It will refuse, because it cannot see your raw data",
+        "It will default to a parametric test such as the t-test, which may be invalid"
+      ],
+      "answer": 3,
+      "explain": "AI assumes normal data unless told otherwise. State the distribution, sample size and pairing, then cross-check its suggestion against your cheat sheet and challenge it if it contradicts the decision tree.",
+      "ref": "Session 6, pp.23-24"
+    },
+    {
+      "id": "q17", "zone": "z7", "weight": 2, "time": 30,
+      "text": "The proofreading prompt asks for a two-column table of \"Original mistake\" and \"Correction\" and says not to return the final corrected text. Why?",
+      "options": [
+        "Tables are faster for the AI to generate",
+        "So you can review every change and learn from it, staying in control of the text",
+        "Because AI cannot rewrite whole paragraphs reliably",
+        "Because journals now require tracked tables"
+      ],
+      "answer": 1,
+      "explain": "The expected-output format is there so the author can review each change, which is crucial for learning and for keeping control of the manuscript.",
+      "ref": "Session 7, Table 7.1, p.26"
+    },
+    {
+      "id": "q18", "zone": "z7", "weight": 1, "time": 20,
+      "text": "A prompt says: \"Act as an expert in the AMA Manual of Style. Check that headings are numbered sequentially and in-text citations are superscripted after punctuation.\" Which task is this?",
+      "options": ["Proofreading", "Editing", "Formatting", "Referencing"],
+      "answer": 2,
+      "explain": "Proofreading fixes surface errors, editing improves clarity, tone and concision, and formatting applies a style guide's rules such as headings and citation placement.",
+      "ref": "Session 7, Table 7.3, p.28"
+    },
+    {
+      "id": "q19", "zone": "z8", "weight": 3, "time": 35,
+      "text": "A raw reference you give to an AI has no publication year. According to the referencing guardrails, what may the AI do?",
+      "options": [
+        "Insert the most likely year",
+        "Search for the official metadata, but flag anything it added that was not in the original",
+        "Leave it blank without saying anything",
+        "Use today's date as the publication year"
+      ],
+      "answer": 1,
+      "explain": "The guardrails say zero hallucination and no assumptions. A missing year or version may be completed from official metadata, but every addition must be flagged. Today's date belongs only in the 'cited' field.",
+      "ref": "Session 8, p.29"
+    },
+    {
+      "id": "q20", "zone": "z8", "weight": 2, "time": 30,
+      "text": "A software-generated reference for a government web calculator lists only the page title and URL. How does the AI-assisted Vancouver reference improve it?",
+      "options": [
+        "It adds the governing body (for example the Ministry) and place as author or publisher",
+        "It removes the URL to avoid broken links",
+        "It keeps the title in ALL CAPS for emphasis",
+        "It cites the researcher's own institution as the author"
+      ],
+      "answer": 0,
+      "explain": "For websites and government tools, identify the governing body and its location and include it as author or publisher, as in the Poshan Calculator example (Ministry of Women and Child Development, New Delhi).",
+      "ref": "Session 8, pp.29-30, Table 8.1"
+    }
+  ]
+}

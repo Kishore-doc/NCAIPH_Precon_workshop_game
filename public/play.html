@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1e2d">
+<title>The Manuscript Expedition</title>
+<style>
+:root{
+  --bg1:#0a1b29;--bg2:#12404f;--ink:#f3fbfc;--muted:#9cc2ca;--card:rgba(255,255,255,.075);--line:rgba(255,255,255,.14);
+  --teal:#6fc3c3;--sun:#ffb454;--good:#3fc277;--bad:#ef6a5b;
+  --oa:#e4572e;--ob:#2e86ab;--oc:#f2b930;--od:#3fa34d;
+  font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg1);color:var(--ink)}
+body{background:radial-gradient(120% 70% at 50% -10%,#1d5666 0%,var(--bg2) 38%,var(--bg1) 100%) fixed;min-height:100vh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;position:sticky;top:0;z-index:5;
+  background:linear-gradient(#0a1b29ee,#0a1b29bb);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.02em;font-size:.95rem;white-space:nowrap}
+.chips{display:flex;gap:6px;align-items:center;min-width:0}
+.chip{font-size:.74rem;padding:4px 9px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.chip.round{background:rgba(255,180,84,.16);border-color:rgba(255,180,84,.45);color:#ffd9a3;font-weight:700}
+#conn{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none}
+#conn.off{background:var(--bad);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+#tbar{height:5px;background:rgba(255,255,255,.1);position:sticky;top:46px;z-index:4;opacity:0;transition:opacity .2s}
+#tbar.on{opacity:1}
+#tfill{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--sun),#ff7a59);transform-origin:left}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+h1{font-size:1.55rem;line-height:1.15;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:.2em 0 .4em}
+p{line-height:1.45;margin:.5em 0}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.big{font-size:3.4rem;line-height:1;margin:.1em 0}
+label{display:block;font-size:.82rem;color:var(--muted);margin:14px 0 6px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+input[type=text]{width:100%;font:inherit;font-size:1.1rem;padding:14px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(0,0,0,.28);color:var(--ink);outline:none}
+input[type=text]:focus{border-color:var(--teal)}
+.row{display:flex;gap:8px}
+.btn{font:inherit;font-weight:800;font-size:1.05rem;padding:14px 18px;border-radius:14px;border:0;background:linear-gradient(#ffc36d,#ff9d3d);color:#2a1700;width:100%;cursor:pointer;box-shadow:0 6px 18px #0006}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;width:auto;white-space:nowrap}
+.btn[disabled]{opacity:.55}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.team{font:inherit;padding:10px;border-radius:12px;border:2px solid var(--line);background:rgba(0,0,0,.22);color:var(--ink);text-align:left;cursor:pointer}
+.team.sel{border-color:var(--c,var(--teal));background:rgba(255,255,255,.12)}
+.err{color:#ffb3aa;font-weight:700;margin-top:10px}
+.small{font-size:.8rem}
+.pill{display:inline-block;font-size:.78rem;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-weight:700}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.qtext{font-size:1.14rem;line-height:1.42;font-weight:700;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font:inherit;color:#fff;padding:12px 14px;border-radius:16px;border:0;
+  background:var(--c);min-height:62px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.opt .sh{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(0,0,0,.22);display:grid;place-items:center;font-weight:900;font-size:1.05rem}
+.opt .tx{font-size:1rem;line-height:1.3;font-weight:600}
+.opt.a{--c:var(--oa)}.opt.b{--c:var(--ob)}.opt.c{--c:var(--oc);color:#2a2000}.opt.d{--c:var(--od)}
+.opt.c .sh{background:rgba(0,0,0,.14)}
+.opt.dim{opacity:.38;box-shadow:none;filter:saturate(.5)}
+.opt.sel{outline:4px solid #fff;outline-offset:2px}
+.opt.right{outline:4px solid var(--good);outline-offset:2px;opacity:1;filter:none}
+.opt.wrong{outline:4px solid var(--bad);outline-offset:2px;opacity:1;filter:none}
+.locked{margin-top:14px;text-align:center;font-weight:800;color:#d8fbe6}
+.banner{border-radius:18px;padding:18px;text-align:center;margin-bottom:14px;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.banner.ok{background:linear-gradient(135deg,#1f7a4a,#2fb06a)}
+.banner.no{background:linear-gradient(135deg,#8a3a33,#c0584a)}
+.banner.neutral{background:linear-gradient(135deg,#27566a,#356f86)}
+.banner b{font-size:1.5rem;display:block}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.expl{border-left:4px solid var(--teal);padding:8px 12px;background:rgba(0,0,0,.2);border-radius:0 12px 12px 0;font-size:.95rem;line-height:1.45}
+.stats{display:flex;gap:8px;margin-top:12px}
+.stat{flex:1;text-align:center;padding:10px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font-size:1.25rem}.stat span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.track{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,#1c4a5c,#3b8c99 55%,#e9f6f8);margin:34px 6px 28px;box-shadow:inset 0 2px 6px #0007}
+.mk{position:absolute;top:-30px;transform:translateX(-50%);text-align:center;font-size:.7rem;white-space:nowrap;font-weight:800}
+.mk i{display:block;font-style:normal;font-size:1.4rem;line-height:1}
+.mk.b{top:22px}
+.zrow{display:grid;grid-template-columns:26px 1fr 44px;gap:8px;align-items:center;margin:9px 0;font-size:.88rem}
+.zbar{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.zbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.zbar u{position:absolute;top:-2px;bottom:-2px;width:3px;background:#fff;opacity:.85;text-decoration:none}
+.g{background:linear-gradient(90deg,#2fb06a,#7fe0a4)}.y{background:linear-gradient(90deg,#e0a82e,#ffd36b)}.r{background:linear-gradient(90deg,#c0584a,#ff8f80)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.badge{padding:7px 11px;border-radius:99px;background:linear-gradient(135deg,rgba(255,180,84,.25),rgba(255,255,255,.08));border:1px solid rgba(255,180,84,.5);font-weight:800;font-size:.85rem}
+.notice{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(255,180,84,.13);border:1px solid rgba(255,180,84,.4);font-size:.92rem;line-height:1.4}
+.dots span{display:inline-block;width:9px;height:9px;margin:0 3px;border-radius:50%;background:var(--teal);animation:bounce 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-8px);opacity:1}}
+footer{padding:0 16px 22px;text-align:center;font-size:.68rem;color:#7fa5ad;max-width:560px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🏔️ Expedition</div>
+  <div class="chips"><span class="chip round" id="rchip" hidden></span><span class="chip" id="pchip" hidden></span><span id="conn" title="connection"></span></div>
+</header>
+<div id="tbar"><i id="tfill"></i></div>
+<main id="main"><div class="card center"><p class="muted">Loading…</p></div></main>
+<footer id="foot"></footer>
+
+<script>
+(function(){
+'use strict';
+const $ = (s) => document.querySelector(s);
+const main = $('#main');
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SH = ['▲','◆','●','■'], LT = 'ABCD', CL = ['a','b','c','d'];
+const ADJ = ['Bold','Steady','Curious','Rapid','Calm','Sharp','Lucky','Brave','Quiet','Keen','Wise','Swift','Merry','Nimble','Gentle','Clever'];
+const NOUN = ['Cohort','Odds','Variable','Quartile','Abstract','Protocol','Median','Trial','Marker','Hazard','Sample','Outlier','Pilot','Panel','Bias','Lancet','Forest','Kappa'];
+let ID = null, TOKEN = null, NAME = '', TEAM = '', PUB = null, ES = null, ST = null, offset = 0, lastHTML = '', localPick = {}, wake = null;
+
+try { ID = localStorage.getItem('mx.pid'); TOKEN = localStorage.getItem('mx.token'); NAME = localStorage.getItem('mx.name') || ''; TEAM = localStorage.getItem('mx.team') || ''; } catch (e) {}
+const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const forget = () => { ID = TOKEN = null; store('mx.pid'); store('mx.token'); };
+const srvNow = () => Date.now() + offset;
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const zcls = (p) => (p >= 75 ? 'g' : p >= 50 ? 'y' : 'r');
+
+/* ---------------------------------------------------------------- join */
+async function showJoin(msg) {
+  if (ES) { ES.close(); ES = null; }
+  $('#tbar').classList.remove('on'); $('#pchip').hidden = true; $('#rchip').hidden = true;
+  try { PUB = await (await fetch('/api/public', { cache: 'no-store' })).json(); } catch (e) { PUB = PUB || { title: 'The Manuscript Expedition', teams: [] }; }
+  $('#foot').textContent = PUB.attribution || '';
+  if (PUB.roundInfo) { $('#rchip').hidden = false; $('#rchip').textContent = PUB.roundInfo.name; }
+  const teams = PUB.teams || [];
+  main.innerHTML = `
+    <div class="card">
+      <div class="center"><div class="big">🏔️</div><h1>${esc(PUB.title)}</h1><p class="muted">${esc(PUB.subtitle || '')}</p></div>
+      <label for="nm">Your codename</label>
+      <div class="row"><input id="nm" type="text" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="e.g. Bold Cohort" value="${esc(NAME)}"><button class="btn ghost" id="dice" type="button" aria-label="random codename">🎲</button></div>
+      <p class="muted small">Use a nickname, <b>not your real name</b>. Your answers are linked only to this codename, so remember it: you will use the same one in the second round.</p>
+      ${teams.length ? `<label>Pick your team (optional)</label><div class="teams" id="teams">${teams.map((t) => `<button type="button" class="team${TEAM === t.id ? ' sel' : ''}" data-t="${esc(t.id)}" style="--c:${esc(t.color)}">${esc(t.emoji)} ${esc(t.name)}</button>`).join('')}</div>` : ''}
+      <div class="err" id="err">${esc(msg || '')}</div>
+      <div style="height:12px"></div>
+      <button class="btn" id="go" type="button">Join the expedition ⛺</button>
+    </div>`;
+  $('#dice').onclick = () => { $('#nm').value = ADJ[Math.floor(Math.random() * ADJ.length)] + ' ' + NOUN[Math.floor(Math.random() * NOUN.length)]; };
+  const tw = $('#teams');
+  if (tw) tw.onclick = (e) => { const b = e.target.closest('[data-t]'); if (!b) return; TEAM = TEAM === b.dataset.t ? '' : b.dataset.t; tw.querySelectorAll('.team').forEach((x) => x.classList.toggle('sel', x.dataset.t === TEAM)); };
+  const go = async () => {
+    const name = $('#nm').value.trim(); $('#err').textContent = '';
+    if (name.length < 2) { $('#err').textContent = 'Please type a codename (2–20 characters).'; return; }
+    $('#go').disabled = true;
+    try {
+      const r = await (await fetch('/api/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, team: TEAM, token: TOKEN || '' }) })).json();
+      if (r.err) { $('#err').textContent = r.err; $('#go').disabled = false; return; }
+      ID = r.pid; TOKEN = r.token; NAME = r.name; store('mx.pid', ID); store('mx.token', TOKEN); store('mx.name', NAME); store('mx.team', TEAM);
+      connect();
+    } catch (e) { $('#err').textContent = 'Could not reach the game. Check your Wi-Fi and try again.'; $('#go').disabled = false; }
+  };
+  $('#go').onclick = go; $('#nm').onkeydown = (e) => { if (e.key === 'Enter') go(); };
+}
+
+/* ---------------------------------------------------------------- live connection */
+function connect() {
+  if (ES) ES.close();
+  lastHTML = ''; main.innerHTML = '<div class="card center"><p class="muted">Connecting…</p></div>';
+  ES = new EventSource('/events?role=player&pid=' + encodeURIComponent(ID) + '&token=' + encodeURIComponent(TOKEN));
+  ES.onopen = () => $('#conn').classList.remove('off');
+  ES.onerror = () => $('#conn').classList.add('off');
+  ES.addEventListener('unauth', () => { forget(); showJoin('The host restarted the session. Please join again with your codename.'); });
+  ES.addEventListener('state', (e) => { ST = JSON.parse(e.data); offset = ST.now - Date.now(); $('#conn').classList.remove('off'); render(); });
+  keepAwake();
+}
+async function keepAwake() { try { if ('wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch (e) { /* optional */ } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ID) keepAwake(); });
+
+/* ---------------------------------------------------------------- views */
+function weightBadge(s, w) { const x = (s.weights || {})[w] || {}; return `<span class="pill">${esc(x.emoji || '')} ${esc(x.label || '')} ${esc(x.short || '')}</span>`; }
+function zoneBars(zones, preZones) {
+  return (ST.zones || []).map((z, i) => {
+    const p = Math.round(zones[i].pct), pre = preZones ? Math.round(preZones[i].pct) : null;
+    return `<div class="zrow"><span>${esc(z.emoji)}</span><div><div class="small">${esc(z.short)}</div><div class="zbar"><i class="${zcls(p)}" style="width:${p}%"></i>${pre != null ? `<u style="left:${pre}%" title="Base Camp"></u>` : ''}</div></div><b>${p}%</b></div>`;
+  }).join('');
+}
+function vLobby(s) {
+  const post = s.round === 'post';
+  let msg;
+  if (!post) msg = 'You are in! The guide will start the climb in a moment.';
+  else if (s.me.played.pre > 0) msg = 'Welcome back! Your Base Camp score is safe. The Summit Push starts when the host says go.';
+  else msg = 'You can still join the Summit Push. (You have no Base Camp score, so your climb cannot be compared.)';
+  return `<div class="card center"><div class="big">${post ? '🚩' : '⛺'}</div><h2>${post ? 'Summit Push' : 'Base Camp'}</h2><p>${esc(msg)}</p>
+    <p class="muted">${s.counts.players} climber${s.counts.players === 1 ? '' : 's'} on the mountain</p><p class="dots"><span></span><span></span><span></span></p>
+    ${s.me.team ? `<p><span class="pill" style="border-color:${esc(s.me.team.color)}">${esc(s.me.team.emoji)} ${esc(s.me.team.name)}</span></p>` : ''}
+    <div class="notice">Your codename is <b>${esc(s.me.name)}</b>. Keep it: you use it again in the other round.</div></div>`;
+}
+function vStory(s) {
+  const z = s.zone;
+  return `<div class="card center"><div class="muted small" style="letter-spacing:.12em">CAMP ${z.idx + 1} OF ${z.n}</div><div class="big" style="margin-top:.2em">${esc(z.emoji)}</div><h1>${esc(z.name)}</h1>
+    <p>${esc(z.story)}</p><p class="muted">${z.nq} question${z.nq === 1 ? '' : 's'} ahead. Heavier terrain is worth more points.</p><p class="dots"><span></span><span></span><span></span></p></div>`;
+}
+function vQuestion(s) {
+  const q = s.q, fb = s.feedback, picked = s.answered != null ? s.answered : (localPick[q.id] != null ? localPick[q.id] : null);
+  const opts = q.options.map((t, i) => {
+    let cls = picked != null ? (picked === i ? ' sel' : ' dim') : '', sh = SH[i];
+    if (fb) { cls = i === fb.correct ? ' right' : (picked === i ? ' wrong' : ' dim'); if (i === fb.correct) sh = '✓'; }
+    return `<button class="opt ${CL[i]}${cls}" data-opt="${i}" ${picked != null ? 'disabled' : ''}><span class="sh">${sh}</span><span class="tx"><b>${LT[i]}.</b> ${esc(t)}</span></button>`;
+  }).join('');
+  const banner = fb ? `<div class="banner ${fb.ok ? 'ok' : 'no'}"><b>${fb.ok ? 'Conquered! +' + fmt(fb.pts) + ' XP' : 'Slipped!'}</b>${fb.ok ? 'Great climb.' : 'The correct answer is marked with a tick.'}</div>` : '';
+  const expl = fb ? `<div class="expl">${esc(fb.explain)}<div class="muted small" style="margin-top:6px">📖 ${esc(fb.ref)}</div></div>` : '';
+  return `<div class="qmeta"><span class="pill">${esc(s.zone.emoji)} Camp ${s.zone.idx + 1} · Q${q.idx + 1}/${q.n}</span>${weightBadge(s, q.weight)}<span class="pill" id="secs">…</span></div>
+    <div class="qtext">${esc(q.text)}</div>${banner}<div class="opts">${opts}</div>${expl}
+    <div class="locked" id="lk">${picked != null ? (fb ? 'Waiting for the others…' : 'Locked in 🔒 Waiting for the others…') : ''}</div>`;
+}
+function vResult(s) {
+  const q = s.q, r = s.result;
+  if (!r.reveal) {
+    return `<div class="banner neutral"><b>${r.answered ? 'Answer locked ✓' : 'No answer this time'}</b>Your answers stay private in this round. Watch the party climb on the big screen!</div>
+      <div class="card center"><p class="muted">Next question coming up…</p><p class="dots"><span></span><span></span><span></span></p></div>`;
+  }
+  const opts = q.options.map((t, i) => `<div class="opt ${CL[i]} ${i === r.correct ? 'right' : (s.answered === i ? 'wrong' : 'dim')}" style="cursor:default"><span class="sh">${i === r.correct ? '✓' : SH[i]}</span><span class="tx"><b>${LT[i]}.</b> ${esc(t)}</span></div>`).join('');
+  return `<div class="banner ${r.ok ? 'ok' : 'no'}"><b>${r.ok ? 'Conquered! +' + fmt(r.pts) + ' XP' : (s.answered == null ? "Time's up!" : 'Slipped!')}</b>${r.ok ? 'Great climb.' : 'Learn from it, the mountain is long.'}</div>
+    <div class="opts" style="margin-bottom:14px">${opts}</div>
+    <div class="expl">${esc(r.explain)}<div class="muted small" style="margin-top:6px">📖 ${esc(r.ref)}</div></div>
+    <div class="stats"><div class="stat"><b>${fmt(r.total)}</b><span>your XP</span></div><div class="stat"><b>#${r.rank || '–'}</b><span>of ${r.of}</span></div><div class="stat"><b>${r.streak >= 2 ? '🔥 ' + r.streak : r.streak}</b><span>streak</span></div></div>`;
+}
+function vFinal(s) {
+  const f = s.final, post = s.round === 'post';
+  if (!f.answered) return `<div class="card center"><div class="big">🌄</div><h2>The round has ended</h2><p class="muted">You joined after the questions finished, so there is no score for you in this round. You can still watch the big screen!</p></div>`;
+  const pct = Math.max(0, Math.min(100, f.pct)), pre = f.pre ? Math.max(0, Math.min(100, f.pre.pct)) : null;
+  let head;
+  if (post && f.pre) {
+    const d = f.gain;
+    head = `<div class="center"><div class="big">${d > 0 ? '🚀' : '🏔️'}</div><h2>Summit Push complete!</h2>
+      <p style="font-size:1.6rem;font-weight:800;margin:.1em 0">${fmt(f.pre.altitude)} m → ${fmt(f.altitude)} m</p>
+      <p class="muted">${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(0)} percentage points since Base Camp${f.hake != null && d > 0 ? ' · you closed ' + Math.round(f.hake * 100) + '% of your learning gap' : ''}</p></div>`;
+  } else if (post) {
+    head = `<div class="center"><div class="big">🏔️</div><h2>Summit Push complete!</h2><p style="font-size:1.6rem;font-weight:800;margin:.1em 0">${fmt(f.altitude)} m</p><p class="muted">No Base Camp score found for this codename, so no comparison is shown.</p></div>`;
+  } else {
+    head = `<div class="center"><div class="big">⛺</div><h2>Base Camp reached!</h2><p style="font-size:1.6rem;font-weight:800;margin:.1em 0">${fmt(f.altitude)} m</p><p class="muted">This is your starting altitude. The workshop is your climb.</p></div>`;
+  }
+  const track = `<div class="track">${pre != null ? `<div class="mk b" style="left:${pre}%"><i>⛺</i>Base</div>` : ''}<div class="mk" style="left:${pct}%"><i>🚩</i>${post ? 'Summit' : 'You'}</div></div>`;
+  const badges = f.badges.length ? `<label>Badges earned</label><div class="badges">${f.badges.map((b) => `<span class="badge">${esc(b.e)} ${esc(b.t)}</span>`).join('')}</div>` : '';
+  const tip = !post ? `<div class="notice"><b>Your trail map.</b> Green camps are already conquered; red ones are where the storms are. Listen out for those sessions today.<br><br>⚠️ <b>Remember your codename: ${esc(s.me.name)}</b>. You will use it in the Summit Push so we can measure your climb.</div>` : '';
+  return `<div class="card">${head}${track}<div class="stats"><div class="stat"><b>${f.w}/${f.max}</b><span>weighted score</span></div><div class="stat"><b>${Math.round(f.pct)}%</b><span>mastery</span></div><div class="stat"><b>#${f.rank || '–'}</b><span>of ${f.of}</span></div></div>
+    <label>Your trail map${post && f.pre ? ' <span class="muted" style="text-transform:none">(white tick = Base Camp)</span>' : ''}</label>${zoneBars(f.zones, f.pre ? f.pre.zones : null)}${badges}${tip}</div>`;
+}
+
+/* ---------------------------------------------------------------- render */
+function render() {
+  const s = ST; if (!s) return;
+  $('#rchip').hidden = false; $('#rchip').textContent = s.roundInfo.name;
+  $('#pchip').hidden = false; $('#pchip').textContent = (s.me.team ? s.me.team.emoji + ' ' : '') + s.me.name;
+  let html;
+  if (s.stage === 'lobby') html = vLobby(s);
+  else if (s.stage === 'story') html = vStory(s);
+  else if (s.stage === 'question') html = vQuestion(s);
+  else if (s.stage === 'result') html = vResult(s);
+  else html = vFinal(s);
+  $('#tbar').classList.toggle('on', s.stage === 'question');
+  if (html !== lastHTML) { lastHTML = html; main.innerHTML = html; window.scrollTo(0, 0); }
+}
+main.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-opt]'); if (!b || !ST || ST.stage !== 'question') return;
+  const q = ST.q; if (ST.answered != null || localPick[q.id] != null) return;
+  if (srvNow() > q.deadline + 500) return;
+  const choice = parseInt(b.dataset.opt, 10);
+  localPick[q.id] = choice; if (navigator.vibrate) navigator.vibrate(25);
+  lastHTML = ''; render();
+  try {
+    const r = await (await fetch('/api/answer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pid: ID, token: TOKEN, qid: q.id, choice }) })).json();
+    if (r.err && r.err !== 'dup') { delete localPick[q.id]; const lk = $('#lk'); if (lk) lk.textContent = r.err === 'late' || r.err === 'closed' ? "Too late, that one's closed." : 'Could not send. Try again.'; lastHTML = ''; if (r.err !== 'late' && r.err !== 'closed') render(); }
+  } catch (err) { delete localPick[q.id]; lastHTML = ''; render(); const lk = $('#lk'); if (lk) lk.textContent = 'Connection problem. Tap again.'; }
+});
+
+/* countdown */
+(function tick() {
+  if (ST && ST.stage === 'question' && ST.q) {
+    const total = Math.max(1, ST.q.deadline - ST.q.openedAt), left = Math.max(0, ST.q.deadline - srvNow());
+    $('#tfill').style.transform = 'scaleX(' + Math.min(1, left / total) + ')';
+    const sec = $('#secs'); if (sec) sec.textContent = '⏱ ' + Math.ceil(left / 1000) + 's';
+    if (left <= 0 && ST.answered == null && !localPick[ST.q.id]) { const lk = $('#lk'); if (lk && !lk.textContent) lk.textContent = "Time's up!"; document.querySelectorAll('.opt').forEach((o) => { o.disabled = true; o.classList.add('dim'); }); }
+  }
+  requestAnimationFrame(tick);
+})();
+
+if (ID && TOKEN) connect(); else showJoin('');
+})();
+</script>
+</body>
+</html>

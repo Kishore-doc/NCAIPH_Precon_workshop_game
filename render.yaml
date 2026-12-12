@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: manuscript-expedition
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: PORT
+        value: 3000
