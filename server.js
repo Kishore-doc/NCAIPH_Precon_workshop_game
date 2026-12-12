@@ -240,7 +240,8 @@ function settingsPublic() {
   const s = S.settings;
   return { reveal: s.reveal, instant: s.instant, liveBoard: s.liveBoard, speedBonus: s.speedBonus, teams: s.teams, joinLocked: s.joinLocked, autoClose: s.autoClose, joinUrl: s.joinUrl };
 }
-function joinUrl() { return S.settings.joinUrl || lanUrls()[0] || ('http://localhost:' + PORT + '/'); }
+const PUBLIC_URL = (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, '');
+function joinUrl() { return S.settings.joinUrl || (PUBLIC_URL && PUBLIC_URL + '/') || lanUrls()[0] || ('http://localhost:' + PORT + '/'); }
 
 function buildScreen(ctx, host) {
   const round = S.round;
@@ -637,7 +638,8 @@ server.listen(PORT, '0.0.0.0', () => {
   const urls = lanUrls();
   console.log('\n  THE MANUSCRIPT EXPEDITION  -  ' + Q.length + ' questions, ' + Z.length + ' camps, total weight ' + MAXW);
   console.log('\n  Players join at :  ' + (urls.length ? urls.join('   or   ') : 'http://localhost:' + PORT + '/'));
-  console.log('  Projector + host:  http://localhost:' + PORT + '/host?key=' + HOST_KEY);
+  console.log('  Projector + host:  ' + (PUBLIC_URL || 'http://localhost:' + PORT) + '/host?key=' + HOST_KEY);
+  if (PUBLIC_URL) console.log('  Public join link:  ' + PUBLIC_URL + '/');
   console.log('\n  Data is saved in:  ' + DATA_DIR + '\n');
 });
 // If the server was restarted mid-question, resume the clock.
