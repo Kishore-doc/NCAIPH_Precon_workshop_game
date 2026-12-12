@@ -20,7 +20,7 @@ h1{font-size:clamp(2rem,5vw,3.2rem);margin:.3rem 0 .4rem;line-height:1.05;font-w
 .status.ok .dot{background:#4fd18b;animation:none}
 .status.ok{color:#bff0d4}
 @keyframes pulse{50%{opacity:.3}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.grid{display:grid;grid-template-columns:minmax(0,460px);justify-content:center;gap:1.25rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:1.5rem;text-align:center;display:flex;flex-direction:column;align-items:center}
 .card h2{margin:.1rem 0 .2rem;font-size:1.45rem}
 .tag{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:99px}
@@ -69,30 +69,13 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:2rem}
         <button class="btn" data-copy="player">Copy link</button>
       </div>
     </div>
-
-    <div class="card host">
-      <span class="tag h">Host only</span>
-      <h2>Projector &amp; controls</h2>
-      <p class="sub">Open on the laptop connected to the projector.</p>
-      <div class="locked" id="hostLocked">
-        <span>Hidden so it doesn't appear when this page is projected.</span>
-        <button class="btn" id="reveal">Show host QR &amp; link</button>
-      </div>
-      <div class="qr hidden" id="qrHost"></div>
-      <div class="url hidden" id="urlHost"></div>
-      <div class="btns hidden" id="hostBtns">
-        <a class="btn primary" id="openHost" target="_blank" rel="noopener">Open host screen</a>
-        <button class="btn" data-copy="host">Copy link</button>
-        <button class="btn" id="hide">Hide</button>
-      </div>
-    </div>
   </div>
 
   <section class="how">
     <h3>Host checklist</h3>
     <ol>
       <li><b>About 5 minutes before:</b> open this page so the free server wakes up (wait for the green "ready" badge).</li>
-      <li>Open the <b>host screen</b> on the projector laptop and press <kbd>F</kbd> for fullscreen. Participants scan the QR shown there.</li>
+      <li>Open your <b>private host link</b> (bookmarked, never shared here) on the projector laptop and press <kbd>F</kbd> for fullscreen. Participants scan the QR shown there.</li>
       <li><b>Round 1, Base Camp (pre-test):</b> press <kbd>Space</kbd> to start, open each question, close it and move on. Answers stay hidden.</li>
       <li>After your teaching session, press <kbd>Space</kbd> for <b>Summit Push (post-test)</b>. Participants reuse the same codename.</li>
       <li>After each round, press <kbd>S</kbd>, then go to <b>Data</b> and download the CSV.</li>
@@ -106,8 +89,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:2rem}
 <script src="qr.js"></script>
 <script>
 const BASE = 'https://manuscript-expedition.onrender.com';
-const HOST_KEY = 'ncaiph2026';
-const LINKS = { player: BASE + '/', host: BASE + '/host?key=' + encodeURIComponent(HOST_KEY) };
+const LINKS = { player: BASE + '/' };
 
 function qrSvg(url) {
   const q = qrcode(0, 'M'); q.addData(url); q.make();
@@ -121,20 +103,6 @@ $('qrPlayer').innerHTML = qrSvg(LINKS.player);
 $('urlPlayer').textContent = LINKS.player;
 $('openPlayer').href = LINKS.player;
 $('baseUrl').textContent = BASE;
-
-let hostDrawn = false;
-function showHost(on) {
-  if (on && !hostDrawn) {
-    $('qrHost').innerHTML = qrSvg(LINKS.host);
-    $('urlHost').textContent = LINKS.host;
-    $('openHost').href = LINKS.host;
-    hostDrawn = true;
-  }
-  ['qrHost', 'urlHost', 'hostBtns'].forEach((id) => $(id).classList.toggle('hidden', !on));
-  $('hostLocked').classList.toggle('hidden', on);
-}
-$('reveal').onclick = () => showHost(true);
-$('hide').onclick = () => showHost(false);
 
 document.querySelectorAll('[data-copy]').forEach((b) => {
   b.onclick = async () => {
